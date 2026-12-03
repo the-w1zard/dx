@@ -157,7 +157,14 @@ declare global {
         value?: T;
         has: B;
     }
-    interface M2<H = A, T = A> extends Map<H, T> {
+    interface M2<H = A, T = A> {
+        get(key: H): T | undefined;
+        set(key: H, value: T): this;
+        delete(key: H): boolean;
+        has(key: H): boolean;
+        forEach(callbackfn: (value: T, key: H, map: M2<H, T>) => void, thisArg?: any): void;
+        clear(): void;
+        readonly getSize: number;
         on(fn: Sub<H, T>): () => V;
         off(fn: Sub<H, T>): V;
         batch(fn: () => void): this;
@@ -213,7 +220,7 @@ declare global {
         toObject(): OB<T>;
         group<G>(fn: (v: T, k: H) => G): M2<G, A2<T>>;
         clone(): this;
-        equals(other: Map<H, T>): B;
+        equals(other: M2<H, T>): B;
     }
     interface M2B<H = A, T = A> extends M2<H, T> {
     }

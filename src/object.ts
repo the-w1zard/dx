@@ -2,7 +2,7 @@ export const rv = <T>(v: UF<T>): T => typeof v === "function" ? (v as () => T)()
 export const sameValue = (a: A, b: A): B =>    Object.is(a, b) || (a instanceof Date && b instanceof Date && +a === +b);
 
 export class O2<K extends PropertyKey = S, T = A> {
-    #data: Record<K, T> = Object.create(null);
+    data: Record<K, T> = Object.create(null);
 
     public f = this.forEachKV;//                                                    [FOR EACH]
 
@@ -18,11 +18,11 @@ export class O2<K extends PropertyKey = S, T = A> {
 
     constructor(entries?: I<readonly [K, T]>) {//                                   [CONSTRUCT]
         if (!entries) return;
-        for (const [k, v] of entries) this.#data[k] = v;
+        for (const [k, v] of entries) this.data[k] = v;
     }
 
-    #rawHas(k: K): B { return Object.prototype.hasOwnProperty.call(this.#data, k); }
-    #rawGet(k: K): T | UD { return this.#data[k]; }
+    #rawHas(k: K): B { return Object.prototype.hasOwnProperty.call(this.data, k); }
+    #rawGet(k: K): T | UD { return this.data[k]; }
 
     #emit(e: M2Event<K, T>): V {
         if (this.#batching > 0) {
@@ -80,46 +80,50 @@ export class O2<K extends PropertyKey = S, T = A> {
         }
     }
     // IN ORDER TO MATCH MAPS CALL API FOR INSTANT AND EASY CONVERSIONS
+
     public get(k: K): T | UD { 
         const d = this.#derived?.[k];
         if (d) { if (d.dirty || !d.has) return this.#computeDerived(k, d); return d.value; }
-        return this.#rawGet(k);
-     }
+        //return this.#rawGet(k);
+        return (this as A)[k] //?? this.data[k]
+    }
     public set(k: K, v: UF<T>): this { 
         this.#assertNotIterating("s");
         const next = rv(v);
         const has = this.h(k);
         const prev = has ? this.g(k) : undefined;
-        this.#data[k] = next;
+        // this.data[k] = next;
+        (this as A)[k] = next;
         this.#invalidate(k);
         this.#emit({ op: "set", k, v: next, prev: prev as T, has });
         return this;
-     }   // note: flipped to match Map's (key, value)
+    }   // note: flipped to match Map's (key, value)
     public has(k: K): B { 
         const d = this.#derived?.[k];
         if (d) { if (d.dirty || !d.has) this.#computeDerived(k, d); return true; }
-        return this.#rawHas(k);
-     }
+        return Object.hasOwn(this, k) ?? Object.prototype.hasOwnProperty.call(this.data, k)
+    }
     public delete(k: K): B { 
         this.#assertNotIterating("delete");
         if (!this.h(k)) return false;
         const prev = this.g(k) as T;
-        delete this.#data[k];
+        // delete this.data[k];
+        delete (this as A)[k];
         this.#invalidate(k);
         this.#emit({ op: "del", k, prev, has: false });
         return true;
-     }
+    }
     public clear(): V { 
         this.#assertNotIterating("clear");
 
         const entries = this.toArray();
-        this.#data = Object.create(null);//              one object swap, no per-key delete
+        this.data = Object.create(null);//              one object swap, no per-key delete
 
         for (const [k, prev] of entries) {
             this.#invalidate(k);
             this.#emit({ op: "del", k, prev, has: false });
         }
-     }
+    }
     public forEach(fn: (k: K, v: T, map: this) => void): void { return this.forEachKV(fn); }
     public get length(): N { return this.size; }
     static groupBy<T, K extends PropertyKey>(items: I<T>, fn: (item: T, index: N) => K): O2<K, A2<T>> {
@@ -128,18 +132,18 @@ export class O2<K extends PropertyKey = S, T = A> {
         for (const item of items) out.getOrM(fn(item, i++), () => new A2<T>(),).push(item);
         return out;
     }
-    public get size(): N {//                                                             [SIZE]
-        return Reflect.ownKeys(this.#data).length as N;
+    public get size(): N {//                                                                 [SIZE]
+        return Reflect.ownKeys(this.data).length as N;
     }
     public [Symbol.iterator](): Generator<[K, T]> { return this.entries(); }
-    public on(fn: Sub<K, T>): () => V {//                                                  [ON]
+    public on(fn: Sub<K, T>): () => V {//                                                     [ON]
         (this.#subs ??= new Set()).add(fn);
         return () => this.off(fn);
     }
-    public off(fn: Sub<K, T>): V {//                                                      [OFF]
+    public off(fn: Sub<K, T>): V {//                                                          [OFF]
         this.#subs?.delete(fn);
     }
-    public batch(fn: () => V): this {//                                                 [BATCH]
+    public batch(fn: () => V): this {//                                                       [BATCH]
         this.#batching++;
         this.#pending ??= Object.create(null);
 
@@ -165,21 +169,21 @@ export class O2<K extends PropertyKey = S, T = A> {
 
         return this;
     }
-    public s(k: K, v: UF<T>, ): this {//                                                    [SET]
+    public s(k: K, v: UF<T>, ): this {//                                                      [SET]
         this.#assertNotIterating("s");
 
         const next = rv(v);
         const has = this.h(k);
         const prev = has ? this.g(k) : undefined;
 
-        this.#data[k] = next;
+        this.data[k] = next;
 
         this.#invalidate(k);
         this.#emit({ op: "set", k, v: next, prev: prev as T, has });
 
         return this;
     }
-    public mutate(k: K, fn: (old: T, has: true) => T): T | UD {//                      [MUTATE]
+    public mutate(k: K, fn: (old: T, has: true) => T): T | UD {//                             [MUTATE]
         this.#assertNotIterating("mutate");
 
         if (!this.h(k)) return undefined;
@@ -190,27 +194,27 @@ export class O2<K extends PropertyKey = S, T = A> {
         this.s(k, next);
         return next;
     }
-    public d(k: K): B {//                                                              [DELETE]
+    public d(k: K): B {//                                                                     [DELETE]
         this.#assertNotIterating("delete");
         if (!this.h(k)) return false;
         const prev = this.g(k) as T;
-        delete this.#data[k];
+        delete this.data[k];
         this.#invalidate(k);
         this.#emit({ op: "del", k, prev, has: false });
         return true;
     }
-    public c(): V {//                                                                   [CLEAR]
+    public c(): V {//                                                                         [CLEAR]
         this.#assertNotIterating("clear");
 
         const entries = this.toArray();
-        this.#data = Object.create(null);//              one object swap, no per-key delete
+        this.data = Object.create(null);//              one object swap, no per-key delete
 
         for (const [k, prev] of entries) {
             this.#invalidate(k);
             this.#emit({ op: "del", k, prev, has: false });
         }
     }
-    public dv(k: K, deps: AR<K>, fn: (...vals: AR<T>) => T): this {//                [DERRIVED]
+    public dv(k: K, deps: AR<K>, fn: (...vals: AR<T>) => T): this {//                         [DERRIVED]
         (this.#derived ??= Object.create(null))[k] = { deps, fn, dirty: true, has: false };
 
         for (const dep of deps) {
@@ -220,7 +224,7 @@ export class O2<K extends PropertyKey = S, T = A> {
 
         return this;
     }
-    public dirty(...keys: AR<K>): this {//                                              [DIRTY]
+    public dirty(...keys: AR<K>): this {//                                                     [DIRTY]
         for (const k of keys) {
             const d = this.#derived?.[k];
 
@@ -232,29 +236,29 @@ export class O2<K extends PropertyKey = S, T = A> {
 
         return this;
     }
-    public g(k: K): T | UD {//                                                           [GET]
+    public g(k: K): T | UD {//                                                                 [GET]
         const d = this.#derived?.[k];
         if (d) { if (d.dirty || !d.has) return this.#computeDerived(k, d); return d.value; }
         return this.#rawGet(k);
     }
-    public h(k: K): B {//                                                                [HAS]
+    public h(k: K): B {//                                                                      [HAS]
         const d = this.#derived?.[k];
         if (d) { if (d.dirty || !d.has) this.#computeDerived(k, d); return true; }
         return this.#rawHas(k);
     }
-    public $debug(limit: N = 256): this {//                                            [$DEBUG]
+    public $debug(limit: N = 256): this {//                                                    [$DEBUG]
         this.#hist ??= [];
         this.#histLimit = limit;
         return this;
     }
-    public $strict(): this {//                                                        [$STRICT]
+    public $strict(): this {//                                                                 [$STRICT]
         this.#strict = true;
         return this;
     }
     public $history(): M2Event<K, T>[] {//                                          [$HISTORY]
         return this.#hist ? [...this.#hist] : [];
     }
-    public $why(k: K): M2Event<K, T> | UD {//                                            [$WHY]
+    public $why(k: K): M2Event<K, T> | UD {//                                                  [$WHY]
         if (!this.#hist) return undefined;
 
         for (let i = this.#hist.length - 1; i >= 0; i--) {
@@ -263,7 +267,7 @@ export class O2<K extends PropertyKey = S, T = A> {
 
         return undefined;
     }
-    public $diff(other: O2<K, T>) {//                                                  [$DIFF]
+    public $diff(other: O2<K, T>) {//                                                          [$DIFF]
         const add: AR<[K, T]> = [];
         const del: AR<K> = [];
         const chg: AR<[K, T, T]> = [];
@@ -282,60 +286,60 @@ export class O2<K extends PropertyKey = S, T = A> {
 
         return { add, del, chg };
     }
-    public *entries(): Generator<[K, T]> {//                                       [*ENTRIES]
+    public *entries(): Generator<[K, T]> {//                                                    [*ENTRIES]
         this.#iterating++;
 
         try {
-            for (const k of Reflect.ownKeys(this.#data) as K[]) yield [k, this.#data[k]];
+            for (const k of Reflect.ownKeys(this.data) as K[]) yield [k, this.data[k]];
         } finally {
             this.#iterating--;
         }
     }
-    public *keys(): Generator<K> {//                                                  [*KEYS]
+    public *keys(): Generator<K> {//                                                             [*KEYS]
         this.#iterating++;
 
         try {
-            for (const k of Reflect.ownKeys(this.#data) as K[]) yield k;
+            for (const k of Reflect.ownKeys(this.data) as K[]) yield k;
         } finally {
             this.#iterating--;
         }
     }
-    public *values(): Generator<T> {//                                              [*VALUES]
+    public *values(): Generator<T> {//                                                           [*VALUES]
         this.#iterating++;
 
         try {
-            for (const k of Reflect.ownKeys(this.#data) as K[]) yield this.#data[k];
+            for (const k of Reflect.ownKeys(this.data) as K[]) yield this.data[k];
         } finally {
             this.#iterating--;
         }
     }
-    public swap(value: UF<T>, key: K): T | UD {//                                       [SWAP]
+    public swap(value: UF<T>, key: K): T | UD {//                                                [SWAP]
         const next = rv(value);
         const previous = this.h(key) ? this.g(key) : next;//       h()/g() kept derived-aware
         this.s(key, next);
         return previous as T | UD;
     }
-    public take(k: K): T | UD {//                                                       [TAKE]
+    public take(k: K): T | UD {//                                                                [TAKE]
         const value = this.g(k);
         this.d(k);
         return value;
     }
-    public peek(k: K): T | false {//                                                    [PEEK]
+    public peek(k: K): T | false {//                                                             [PEEK]
         return this.h(k) ? (this.g(k) as T) : false;
     }
-    public getOrI( k: K, value: UF<T>): T {//                                          [GETORI]
+    public getOrI( k: K, value: UF<T>): T {//                                                    [GETORI]
         if (this.h(k)) return this.g(k) as T;
         const next = rv(value);
         this.s(k, next)
         return next;
     }
-    public getOrM(k: K, make: () => T): T {//                                        [GETORM]
+    public getOrM(k: K, make: () => T): T {//                                                    [GETORM]
         if (this.h(k)) return this.g(k) as T;
         const value = make();
         this.s(k, value)
         return value;
     }
-    public update(k: K, fn: (old: T, has: B) => T, initial?: UF<T>): T {//            [UPDATE]
+    public update(k: K, fn: (old: T, has: B) => T, initial?: UF<T>): T {//                       [UPDATE]
         const has = this.h(k);
 
         const old = has
@@ -349,48 +353,48 @@ export class O2<K extends PropertyKey = S, T = A> {
         this.s(k, next)
         return next;
     }
-    public setIfAbsent(k: K, value: UF<T>, ): B {//                               [SETIFABSENT]
+    public setIfAbsent(k: K, value: UF<T>, ): B {//                                              [SETIFABSENT]
         if (this.h(k)) return false;
         const next = rv(value);
         this.s(k, next)
         return true;
     }
-    public setIfPresent(k: K, value: UF<T> ): B {//                             [SETIFPRESENT]
+    public setIfPresent(k: K, value: UF<T> ): B {//                                              [SETIFPRESENT]
         if (!this.h(k)) return false;
         const next = rv(value);
         this.s(k, next)
         return true;
     }
-    public replace(k: K, value: UF<T> ): B {//                                        [REPLACE]
+    public replace(k: K, value: UF<T> ): B {//                                                   [REPLACE]
         const next = rv(value);
         return this.setIfPresent(k, next);
     }
-    public inc(key: K, by: N = 1): N {//                                                 [INC]
+    public inc(key: K, by: N = 1): N {//                                                         [INC]
         return this.update(key, (old) => (((old ?? 0) as N) + by) as unknown as T, 0 as unknown as T) as N;
     }
-    public touch(k: K): B {//                                                      [SWTOUCHAP]
+    public touch(k: K): B {//                                                                    [SWTOUCHAP]
         return this.setIfAbsent(k, undefined as unknown as T);
     }
-    public mapValues<G>(fn: ( k: K, v: T,) => G): O2<K, G> {//                        [MAPVALUES]
+    public mapValues<G>(fn: ( k: K, v: T,) => G): O2<K, G> {//                                   [MAPVALUES]
         const out = new O2<K, G>();
         for (const [k, v] of this) out.s(k, fn(k, v));
         return out;
     }
-    public mapKeys<G extends PropertyKey>(fn: (k: K, v: T ) => G): O2<G, T> {//        [MAPKEYS]
+    public mapKeys<G extends PropertyKey>(fn: (k: K, v: T ) => G): O2<G, T> {//                  [MAPKEYS]
         const out = new O2<G, T>();
         for (const [k, v] of this) out.s(fn(k, v), v);
         return out;
     }
-    public filterKV(pred: (k: K, v: T,) => B): this {//                              [FILTERKV]
+    public filterKV(pred: (k: K, v: T,) => B): this {//                                          [FILTERKV]
         for (const [k, v] of this) {
             if (!pred(k, v)) this.d(k);
         }
         return this;
     }
-    public filterKeys(pred: (k: K, v: T ) => B): this {//                          [FILTERKEYS]
+    public filterKeys(pred: (k: K, v: T ) => B): this {//                                        [FILTERKEYS]
         return this.filterKV(pred);
     }
-    public partition(pred: (k: K, v: T ) => B): [O2<K, T>, O2<K, T>] {//            [PARTITION]
+    public partition(pred: (k: K, v: T ) => B): [O2<K, T>, O2<K, T>] {//                         [PARTITION]
         const yes = new O2<K, T>();
         const no = new O2<K, T>();
 
@@ -400,50 +404,50 @@ export class O2<K extends PropertyKey = S, T = A> {
 
         return [yes, no];
     }
-    public find(pred: (k: K, v: T ) => B): [K, T] | UD {//                               [FIND]
+    public find(pred: (k: K, v: T ) => B): [K, T] | UD {//                                       [FIND]
         for (const [k, v] of this) {
             if (pred(k, v)) return [k, v];
         }
         return undefined;
     }
-    public findKey(pred: (k: K, v: T ) => B): K | UD {//                              [FINDKEY]
+    public findKey(pred: (k: K, v: T ) => B): K | UD {//                                         [FINDKEY]
         for (const [k, v] of this) {
             if (pred(k, v)) return k;
         }
         return undefined;
     }
-    public findValue(pred: (k: K, v: T ) => B): T | UD {//                          [FINDVALUE]
+    public findValue(pred: (k: K, v: T ) => B): T | UD {//                                       [FINDVALUE]
         for (const [k, v] of this) {
             if (pred(k, v)) return v;
         }
         return undefined;
     }
-    public some(pred: (k: K, v: T ) => B): B {//                                         [SOME]
+    public some(pred: (k: K, v: T ) => B): B {//                                                 [SOME]
         for (const [k, v] of this) {
             if (pred(k, v)) return true;
         }
         return false;
     }
-    public every(pred: (k: K, v: T ) => B): B {//                                       [EVERY]
+    public every(pred: (k: K, v: T ) => B): B {//                                                [EVERY]
         for (const [k, v] of this) {
             if (!pred(k, v)) return false;
         }
         return true;
     }
-    public reduce<G>(fn: (acc: G,k: K,  v: T ) => G, initial: G): G {//                [REDUCE]
+    public reduce<G>(fn: (acc: G,k: K,  v: T ) => G, initial: G): G {//                          [REDUCE]
         let acc = initial;
         for (const [k, v] of this) acc = fn(acc, k, v);
         return acc;
     }
-    public forEachKV(fn: (k: K, v: T , map: this) => void): void {//                 [FOREACH]
+    public forEachKV(fn: (k: K, v: T , map: this) => void): void {//                              [FOREACH]
         for (const [k, v] of this) fn(k, v, this);
     }
-    public invert(): O2<A, K> {//               values become keys — must be string|number|symbol
+    public invert(): O2<A, K> {//                                                                 values become keys — must be string|number|symbol
         const out = new O2<A, K>();
         for (const [k, v] of this) out.s(k, v as A);
         return out;
     }
-    public unique<G extends PropertyKey>(fn?: (k: K, v: T ) => G): O2<G, T> {//          [UNIQUE]
+    public unique<G extends PropertyKey>(fn?: (k: K, v: T ) => G): O2<G, T> {//                   [UNIQUE]
         const out = new O2<G, T>();
         for (const [k, v] of this) {
             const key = (fn ? fn(k, v) : v) as unknown as G;
@@ -451,14 +455,14 @@ export class O2<K extends PropertyKey = S, T = A> {
         }
         return out;
     }
-    public pick(keys: Iterable<K>): O2<K, T> {//                                          [PICK]
+    public pick(keys: Iterable<K>): O2<K, T> {//                                                  [PICK]
         const out = new O2<K, T>();
         for (const k of keys) {
             if (this.h(k)) out.s(k, this.g(k) as T);
         }
         return out;
     }
-    public omit(keys: Iterable<K>): O2<K, T> {//                                          [OMIT]
+    public omit(keys: Iterable<K>): O2<K, T> {//                                                  [OMIT]
         const omitted = new Set(keys);
         const out = new O2<K, T>();
         for (const [k, v] of this) {
@@ -466,14 +470,14 @@ export class O2<K extends PropertyKey = S, T = A> {
         }
         return out;
     }
-    public merge(other: Iterable<readonly [K, T]>): this {//                           [MERGE]
+    public merge(other: Iterable<readonly [K, T]>): this {//                                      [MERGE]
         for (const [k, v] of other) {
             const n = rv(v);
             this.s(k, n);
         }
         return this;
     }
-    public clearAndSet(entries: Iterable<readonly [K, T]>): this {//             [CLEARANDSET]
+    public clearAndSet(entries: Iterable<readonly [K, T]>): this {//                              [CLEARANDSET]
         return this.batch(() => {
             this.c();//                         (M2's version calls the native Map.clear() here
             for (const [k, v] of entries) {    //  — silent, no del events; c() is almost
@@ -482,36 +486,34 @@ export class O2<K extends PropertyKey = S, T = A> {
             }
         });
     }
-    public toObject(): OB<T> {//                                                   [TOOBJECT]
+    public toObject(): OB<T> {//                                                                  [TOOBJECT]
         const out = {} as OB<T>;
         for (const [k, v] of this) out[k as S] = v;
         return out;
     }
-    public toObjectFast(): OB<T> {//          bulk native copy, skips the iterator entirely
-        return { ...(this.#data as A) };
+    public toObjectFast(): OB<T> { return { ...(this.data as A) }; }//                            bulk native copy, skips the iterator entirely
+    public snapshot(): OB<T> { return this.toObjectFast(); }//                                     handy name for hook/selector use
+    public toJSON(): OB<T> { return this.toObjectFast(); }//                                       JSON.stringify(store) just works
+    public select<G>(fn: (data: Readonly<Record<K, T>>) => G): G {//                               [SELECT]
+        return fn(this.data);
     }
-    public snapshot(): OB<T> { return this.toObjectFast(); }//      handy name for hook/selector use
-    public toJSON(): OB<T> { return this.toObjectFast(); }//     JSON.stringify(store) just works
-    public select<G>(fn: (data: Readonly<Record<K, T>>) => G): G {//                   [SELECT]
-        return fn(this.#data);
-    }
-    public patch(partial: Readonly<Partial<Record<K, T>>>): this {//                    [PATCH]
+    public patch(partial: Readonly<Partial<Record<K, T>>>): this {//                               [PATCH]
         return this.batch(() => {
             for (const k of Reflect.ownKeys(partial) as K[]) this.s(k, (partial as A)[k] as T);
         });
     }
-    public toValues(): A2I<T> { return A2.from(this.values()); }//                 [TOVALUES]
-    public toKeys(): A2I<K> { return A2.from(this.keys()); }//                       [TOKEYS]
-    public toArray(): A2I<[K, T]> { return A2.from(this.entries()); }//             [TOARRAY]
-    public group<G extends PropertyKey>(fn: (v: T, k: K) => G): O2<G, A2<T>> {//       [GROUP]
+    public toValues(): A2I<T> { return A2.from(this.values()); }//                                 [TOVALUES]
+    public toKeys(): A2I<K> { return A2.from(this.keys()); }//                                     [TOKEYS]
+    public toArray(): A2I<[K, T]> { return A2.from(this.entries()); }//                            [TOARRAY]
+    public group<G extends PropertyKey>(fn: (v: T, k: K) => G): O2<G, A2<T>> {//                   [GROUP]
         const out = new O2<G, A2<T>>();
         for (const [k, v] of this) out.getOrM(fn(v, k), () => new A2<T>()).push(v);
         return out;
     }
-    public clone(): this {//                                                          [CLONE]
+    public clone(): this {//                                                                       [CLONE]
         return new O2<K, T>(this) as this;
     }
-    public equals(other: O2<K, T>): B {//                                            [EQUALS]
+    public equals(other: O2<K, T>): B {//                                                          [EQUALS]
         if (other === this) return true;
         if (this.size !== other.size) return false;
 
@@ -521,17 +523,41 @@ export class O2<K extends PropertyKey = S, T = A> {
 
         return true;
     }
-    static fromObject<X extends OB<A>>(obj: X): O2<S, X[keyof X]> {//              [FROMOBBJ]
+    static fromObject<X extends OB<A>>(obj: X): O2<S, X[keyof X]> {//                              [FROMOBBJ]
         const out = new O2<S, X[keyof X]>();
-        out.#data = { ...obj } as Record<S, X[keyof X]>;//            direct copy, no per-key emits
+        out.data = { ...obj } as Record<S, X[keyof X]>;//            direct copy, no per-key emits
         return out;
     }
-    static fromEntries<K extends PropertyKey, T>(entries: I<readonly [K, T]>): O2<K, T> {//  [FROMENTIRES]
+    static fromEntries<K extends PropertyKey, T>(entries: I<readonly [K, T]>): O2<K, T> {//        [FROMENTIRES]
         return new O2(entries);
     }
     static from<K extends PropertyKey, T>(source: O2<K, T> | Readonly<Record<K, T>>): O2<K, T> {// [FROM]
         const out = new O2<K, T>();
-        out.#data = source instanceof O2 ? { ...source.#data } : { ...source };
+        out.data = source instanceof O2 ? { ...source.data } : { ...source };
         return out;
     }
 }
+
+/**class O3<Z = A, X = U> {
+ constructor(entries?: I<readonly [Z, X]>) {
+     if (!entries) return;
+     for (const [k, v] of entries) (this as A)[k] = v as A;
+ }
+ get(key: Z) { return (this as A)[key]; }
+ set(key: Z, value: X) { (this as A)[key] = value; }
+ delete(key: Z) { delete (this as A)[key];  }    
+ has(key: S) { return Object.hasOwn(this, key);  }
+}
+
+const o3 = new O3<S, A>()
+o3['key'] = 'value'
+o3.set('key2', 'value2')
+
+const key = o3['key']
+console.log('key', key)
+const key1 = o3['key2']
+console.log('key1', key1)
+const key2 = o3.get('key2')
+console.log('key2', key2)
+const key21 = o3.get('key')
+console.log('key21', key21) */

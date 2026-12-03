@@ -1,11 +1,18 @@
 export const rv = (v) => typeof v === "function" ? v() : v;
 export const sameValue = (a, b) => Object.is(a, b) || (a instanceof Date && b instanceof Date && +a === +b);
-export class M2 extends Map {
+export class M2 {
     // public g = this.get;
     // public h = this.has;
     // public d = this.delete;
     // public c = this.clear
     f = this.forEach; //                                                     [FOR EACH]
+    constructor(entries) {
+        if (entries == null)
+            return;
+        for (const [key, value] of entries) {
+            this.set(key, value);
+        }
+    }
     #subs;
     #hist;
     #histLimit = 0;
@@ -77,6 +84,31 @@ export class M2 extends Map {
         }
     }
     [Symbol.iterator]() { return this.entries(); }
+    get(k) { return this[k]; }
+    set(k, v) {
+        this[k] = v;
+        return this;
+    }
+    delete(k) { return delete this[k]; }
+    has(k) { return Object.hasOwn(this, k); }
+    #size = 0;
+    forEach(callbackfn, thisArg) {
+        for (const key of Object.keys(this)) {
+            if (key === "f" || key === "#size")
+                continue;
+            callbackfn.call(thisArg, this[key], key, this);
+        }
+    }
+    clear() {
+        this.#assertNotIterating("clear");
+        for (const key of Object.keys(this)) {
+            if (key === "f" || key === "#size")
+                continue;
+            delete this[key];
+        }
+        this.#size = 0;
+    }
+    get getSize() { return this.#size; }
     on(fn) {
         (this.#subs ??= new Set()).add(fn);
         return () => this.off(fn);
@@ -108,15 +140,9 @@ export class M2 extends Map {
         const next = rv(v);
         const has = this.h(k);
         const prev = has ? this.g(k) : undefined;
-        super.set(k, next);
+        this[k] = next;
         this.#invalidate(k);
-        this.#emit({
-            op: "set",
-            k,
-            v: next,
-            prev: prev,
-            has,
-        });
+        this.#emit({ op: "set", k, v: next, prev: prev, has, });
         return this;
     }
     mutate(k, fn) {
@@ -133,37 +159,24 @@ export class M2 extends Map {
         if (!this.h(k))
             return false;
         const prev = this.g(k);
-        const out = super.delete(k);
+        const out = delete this[k]; //this.delete(k);
         this.#invalidate(k);
-        this.#emit({
-            op: "del",
-            k,
-            prev,
-            has: false,
-        });
+        this.#emit({ op: "del", k, prev, has: false, });
         return out;
     }
     c() {
         this.#assertNotIterating("clear");
         const entries = [...this.entries()];
-        super.clear();
+        this.clear();
         for (const [k, prev] of entries) {
             this.#invalidate(k);
             this.#emit({ op: "del", k, prev, has: false });
         }
     }
     dv(k, deps, fn) {
-        (this.#derived ??= new M2())
-            .set(k, {
-            deps,
-            fn,
-            dirty: true,
-            has: false,
-        });
+        (this.#derived ??= new M2()).set(k, { deps, fn, dirty: true, has: false, });
         for (const dep of deps) {
-            (this.#dependents ??= new M2())
-                .getOrM(() => new Set(), dep)
-                .add(k);
+            (this.#dependents ??= new M2()).getOrM(() => new Set(), dep).add(k);
         }
         return this;
     }
@@ -184,7 +197,7 @@ export class M2 extends Map {
                 return this.#computeDerived(k, d);
             return d.value;
         }
-        return super.get(k);
+        return this[k]; //this.get(k);
     }
     h(k) {
         const d = this.#derived?.get(k);
@@ -193,7 +206,7 @@ export class M2 extends Map {
                 this.#computeDerived(k, d);
             return true;
         }
-        return super.has(k);
+        return Object.hasOwn(this, k); // this.has(k);
     }
     $debug(limit = 256) {
         this.#hist ??= [];
@@ -237,7 +250,7 @@ export class M2 extends Map {
     *entries() {
         this.#iterating++;
         try {
-            for (const entry of super.entries())
+            for (const entry of this.entries())
                 yield entry;
         }
         finally {
@@ -247,7 +260,7 @@ export class M2 extends Map {
     *keys() {
         this.#iterating++;
         try {
-            for (const k of super.keys())
+            for (const k of this.keys())
                 yield k;
         }
         finally {
@@ -257,7 +270,7 @@ export class M2 extends Map {
     *values() {
         this.#iterating++;
         try {
-            for (const v of super.values())
+            for (const v of this.values())
                 yield v;
         }
         finally {
@@ -266,7 +279,7 @@ export class M2 extends Map {
     }
     swap(value, key) {
         const next = rv(value);
-        const previous = this.has(key) ? this.get(key) : next;
+        const previous = Object.hasOwn(this, key) ? this[key] : next;
         this.s(next, key);
         return previous;
     }
@@ -294,11 +307,7 @@ export class M2 extends Map {
     }
     update(k, fn, initial) {
         const has = this.h(k);
-        const old = has
-            ? this.g(k)
-            : initial === undefined
-                ? undefined
-                : rv(initial);
+        const old = has ? this.g(k) : initial === undefined ? undefined : rv(initial);
         const next = rv(fn(old, has));
         this.s(next, k);
         return next;
@@ -471,7 +480,7 @@ export class M2 extends Map {
     equals(other) {
         if (other === this)
             return true;
-        if (this.size !== other.size)
+        if (this.getSize !== other.getSize)
             return false;
         for (const [k, v] of this) {
             if (!other.has(k) || !sameValue(other.get(k), v))

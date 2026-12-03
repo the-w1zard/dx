@@ -10,7 +10,7 @@
 	"declarationMap": true,
 	"allowJs": true,
 	"strict": true,
-	"noEmit":false,
+	"noEmit": false,
 	"isolatedModules": false,
 	"skipLibCheck": true,
     "types":[

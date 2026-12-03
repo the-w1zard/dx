@@ -2,13 +2,19 @@ export const rv = <T>(v: UF<T>): T => typeof v === "function" ? (v as () => T)()
 export const sameValue = (a: A, b: A): B =>    Object.is(a, b) || (a instanceof Date && b instanceof Date && +a === +b);
 
 
-export class M2<H = A, T = A> extends Map<H, T> implements M2I<H, T> {
+export class M2<H = A, T = A> implements M2I<H, T> {
 	// public g = this.get;
 	// public h = this.has;
 	// public d = this.delete;
 	// public c = this.clear
 	public f = this.forEach;//                                                     [FOR EACH]
-
+	public constructor(entries?: Iterable<readonly [H, T]> | null) {
+		if (entries == null) return;
+	
+		for (const [key, value] of entries) {
+			this.set(key, value);
+		}
+	}
 	#subs?: Set<Sub<H, T>>;
 	#hist?: AR<M2Event<H, T>>;
 	#histLimit = 0;
@@ -84,6 +90,31 @@ export class M2<H = A, T = A> extends Map<H, T> implements M2I<H, T> {
 		}
 	}
 	public [Symbol.iterator](): MapIterator<[H, T]> {return this.entries();	}
+	public get(k: H): T | UD { return (this as A)[k] as T | UD; }
+    public set(k: H, v: T): this {
+		(this as A)[k] = v;
+        return this;
+    }
+    public delete(k: H): B { return delete (this as A)[k]; }
+    public has(k: H): B { return Object.hasOwn(this, k as A);  }
+	#size: N = 0;
+	public forEach(callbackfn: (value: T, key: H, map: M2<H, T>) => V, thisArg?: A	): V {
+		for (const key of Object.keys(this)) {
+			if (key === "f" || key === "#size") continue;
+			callbackfn.call(thisArg, (this as A)[key], key as H, (this as A));
+		}
+	}
+	public clear(): V {
+		this.#assertNotIterating("clear");
+	
+		for (const key of Object.keys(this)) {
+			if (key === "f" || key === "#size") continue;
+			delete (this as A)[key];
+		}
+	
+		this.#size = 0;
+	}
+	public get getSize(): N { return this.#size;}
 	public on(fn: Sub<H, T>): () => V {//                                                [ON]
 		(this.#subs ??= new Set()).add(fn);
 		return () => this.off(fn);
@@ -95,15 +126,12 @@ export class M2<H = A, T = A> extends Map<H, T> implements M2I<H, T> {
 		this.#batching++;
 		this.#pending ??= new M2<H, M2Event<H, T>>();
 	
-		try {
-			fn();
-		} finally {
+		try { fn(); } 
+		finally {
 			this.#batching--;
-	
 			if (this.#batching === 0) {
 				const events = [...this.#pending.values()];
 				this.#pending = undefined;
-	
 				for (const e of events) {
 					this.#record(e);
 					this.#subs?.forEach(sub => sub(e));
@@ -115,117 +143,72 @@ export class M2<H = A, T = A> extends Map<H, T> implements M2I<H, T> {
 	}
 	public s(v: UF<T>, k: H): this {//                                                  [SET]
 		this.#assertNotIterating("s");
-
 		const next = rv(v);
 		const has = this.h(k);
 		const prev = has ? this.g(k) : undefined;
-
-		super.set(k, next);
-
+		(this as A)[k] = next
 		this.#invalidate(k);
-		this.#emit({
-			op: "set",
-			k,
-			v: next,
-			prev: prev as T,
-			has,
-		});
-
+		this.#emit({op: "set", k, v: next, prev: prev as T, has, });
 		return this;
 	}
 	public mutate(k: H, fn: (old: T, has: true) => T): T | UD {//                    [MUTATE]
 		this.#assertNotIterating("mutate");
-	
 		if (!this.h(k)) return undefined;
-	
 		const old = this.g(k) as T;
 		const next = fn(old, true);
-	
 		this.s(next, k);
 		return next;
 	}
 	public d(k: H): B {//                                                            [DELETE]
 		this.#assertNotIterating("delete");
-
 		if (!this.h(k)) return false;
-
 		const prev = this.g(k) as T;
-		const out = super.delete(k);
-
+		const out = delete (this as A)[k] //this.delete(k);
 		this.#invalidate(k);
-		this.#emit({
-			op: "del",
-			k,
-			prev,
-			has: false,
-		});
-
+		this.#emit({op: "del", k, prev, has: false,});
 		return out;
 	}
 	public c(): V {//                                                                 [CLEAR]
-		
 		this.#assertNotIterating("clear");
-
 		const entries = [...this.entries()];
-		super.clear();
-
+		this.clear();
 		for (const [k, prev] of entries) {
 			this.#invalidate(k);
 			this.#emit({ op: "del", k, prev, has: false });
 		}
 	}
 	public dv(k: H, deps: AR<H>, fn: (...vals: AR<T>) => T): this {//              [DERRIVED]
-		
-		(this.#derived ??= new M2<H, Derived<H, T>>())
-    .set(k, {
-        deps,
-        fn,
-        dirty: true,
-        has: false,
-    });
-
+		(this.#derived ??= new M2<H, Derived<H, T>>()).set(k, {deps, fn, dirty: true, has: false,    });
 		for (const dep of deps) {
-			(this.#dependents ??= new M2<H, Set<H>>())
-    .getOrM(() => new Set(), dep)
-    .add(k);
+			(this.#dependents ??= new M2<H, Set<H>>()).getOrM(() => new Set(), dep).add(k);
 		}
-
 		return this;
 	}
 	public dirty(...keys: AR<H>): this {//                                            [DIRTY]
-		
 		for (const k of keys) {
 			const d = this.#derived?.get(k);
-
 			if (d && !d.dirty) {
 				d.dirty = true;
 				this.#emit({ op: "dirty", k, has: d.has });
 			}
 		}
-
 		return this;
 	}
 	public g(k: H): T | UD {//                                                         [GET]
-		
 		const d = this.#derived?.get(k);
-
 		if (d) {
 			if (d.dirty || !d.has) return this.#computeDerived(k, d);
 			return d.value;
 		}
-
-		return super.get(k);
+		return (this as A)[k] as T | UD //this.get(k);
 	}
 	public h(k: H): B {//                                                              [HAS]
-		
 		const d = this.#derived?.get(k);
-
 		if (d) {
 			if (d.dirty || !d.has) this.#computeDerived(k, d);
 			return true;
 		}
-
-		return super.has(k);
+		return Object.hasOwn(this, k as A)// this.has(k);
 	}
 	public $debug(limit: N = 256): this {//                                          [$DEBUG]
 		this.#hist ??= [];
@@ -252,7 +235,6 @@ export class M2<H = A, T = A> extends Map<H, T> implements M2I<H, T> {
 		const add: AR<[H, T]> = [];
 		const del: AR<H> = [];
 		const chg: AR<[H, T, T]> = [];
-
 		for (const [k, v] of this) {
 			if (!other.has(k)) {
 				add.push([k, v]);
@@ -260,43 +242,27 @@ export class M2<H = A, T = A> extends Map<H, T> implements M2I<H, T> {
 				chg.push([k, v, other.get(k) as T]);
 			}
 		}
-
-		for (const k of other.keys()) {
-			if (!this.has(k)) del.push(k);
-		}
-
+		for (const k of other.keys()) { if (!this.has(k)) del.push(k);		}
 		return { add, del, chg };
 	}
 	public *entries(): MapIterator<[H, T]> {//                                     [*ENTRIES]
 		this.#iterating++;
-
-		try {
-			for (const entry of super.entries()) yield entry;
-		} finally {
-			this.#iterating--;
-		}
+		try { for (const entry of this.entries()) yield entry; } 
+		finally { this.#iterating--; }
 	}
 	public *keys(): MapIterator<H> {//                                                [*KEYS]
 		this.#iterating++;
-
-		try {
-			for (const k of super.keys()) yield k;
-		} finally {
-			this.#iterating--;
-		}
+		try { for (const k of this.keys()) yield k; } 
+		finally { this.#iterating--; }
 	}
 	public *values(): MapIterator<T> {//                                            [*VALUES]
 		this.#iterating++;
-
-		try {
-			for (const v of super.values()) yield v;
-		} finally {
-			this.#iterating--;
-		}
+		try { for (const v of this.values()) yield v; } 
+		finally { this.#iterating--; }
 	}
 	public swap(value: UF<T>, key: H): T | UD {//                                      [SWAP]
 		const next = rv(value);
-		const previous = this.has(key) ? this.get(key) : next;
+		const previous = Object.hasOwn(this, key as A) ? (this as A)[key] as T | UD : next;
 		this.s(next, key);
 		return previous as T | UD;
 	}
@@ -322,15 +288,8 @@ export class M2<H = A, T = A> extends Map<H, T> implements M2I<H, T> {
 	}
 	public update(k: H, fn: (old: T, has: B) => T, initial?: UF<T>): T {//           [UPDATE]
 		const has = this.h(k);
-	
-		const old = has
-			? (this.g(k) as T)
-			: initial === undefined
-				? undefined as T
-				: rv(initial);
-	
+		const old = has ? (this.g(k) as T) : initial === undefined ? undefined as T : rv(initial);
 		const next = rv(fn(old, has));
-	
 		this.s(next, k);
 		return next;
 	}
@@ -367,9 +326,7 @@ export class M2<H = A, T = A> extends Map<H, T> implements M2I<H, T> {
 		return out;
 	}
 	public filterKV(pred: (v: T, k: H) => B): this {//                             [FILTERKV]
-		for (const [k, v] of this) {
-			if (!pred(v, k)) this.d(k);
-		}
+		for (const [k, v] of this) { if (!pred(v, k)) this.d(k); }
 		return this;
 	}
 	public filterKeys(pred: (v: T, k: H) => B): this {//                         [FILTERKEYS]
@@ -378,41 +335,27 @@ export class M2<H = A, T = A> extends Map<H, T> implements M2I<H, T> {
 	public partition(pred: (v: T, k: H) => B): [M2I<H, T>, M2I<H, T>] {//           [PARTITION]
 		const yes = new M2<H, T>();
 		const no = new M2<H, T>();
-
-		for (const [k, v] of this) {
-			(pred(v, k) ? yes : no).s(v, k);
-		}
-
+		for (const [k, v] of this) { (pred(v, k) ? yes : no).s(v, k); }
 		return [yes, no];
 	}
 	public find(pred: (v: T, k: H) => B): [H, T] | UD {//                              [FIND]
-		for (const [k, v] of this) {
-			if (pred(v, k)) return [k, v];
-		}
+		for (const [k, v] of this) { if (pred(v, k)) return [k, v]; }
 		return undefined;
 	}
 	public findKey(pred: (v: T, k: H) => B): H | UD {//                             [FINDKEY]
-		for (const [k, v] of this) {
-			if (pred(v, k)) return k;
-		}
+		for (const [k, v] of this) { if (pred(v, k)) return k; }
 		return undefined;
 	}
 	public findValue(pred: (v: T, k: H) => B): T | UD {//                         [FINDVALUE]
-		for (const [k, v] of this) {
-			if (pred(v, k)) return v;
-		}
+		for (const [k, v] of this) { if (pred(v, k)) return v; }
 		return undefined;
 	}
 	public some(pred: (v: T, k: H) => B): B {//                                        [SOME]
-		for (const [k, v] of this) {
-			if (pred(v, k)) return true;
-		}
+		for (const [k, v] of this) { if (pred(v, k)) return true; }
 		return false;
 	}
 	public every(pred: (v: T, k: H) => B): B {//                                      [EVERY]
-		for (const [k, v] of this) {
-			if (!pred(v, k)) return false;
-		}
+		for (const [k, v] of this) { if (!pred(v, k)) return false; }
 		return true;
 	}
 	public reduce<G>(fn: (acc: G, v: T, k: H) => G, initial: G): G {//               [REDUCE]
@@ -438,24 +381,20 @@ export class M2<H = A, T = A> extends Map<H, T> implements M2I<H, T> {
 	}
 	public pick(keys: Iterable<H>): M2I<H, T> {//                                       [PICK]
 		const out = new M2<H, T>();
-		for (const k of keys) {
-			if (this.h(k)) out.s(this.g(k) as T, k);
-		}
+		for (const k of keys) { if (this.h(k)) out.s(this.g(k) as T, k); }
 		return out;
 	}
 	public omit(keys: Iterable<H>): M2I<H, T> {//                                       [EMIT]
 		const omitted = new Set(keys);
 		const out = new M2<H, T>();
-		for (const [k, v] of this) {
-			if (!omitted.has(k)) out.s(v, k);
-		}
+		for (const [k, v] of this) { if (!omitted.has(k)) out.s(v, k); }
 		return out;
 	}
 	public merge(other: Iterable<readonly [H, T]>): this {//                          [MERGE]
 		for (const [k, v] of other){
 		const n = rv(v);
 			 this.s(n, k);
-			}
+		}
 		return this;
 	}
 	public clearAndSet(entries: Iterable<readonly [H, T]>): this {//            [CLEARANDSET]
@@ -486,12 +425,8 @@ export class M2<H = A, T = A> extends Map<H, T> implements M2I<H, T> {
 	}
 	public equals(other: M2<H, T>): B {//                                           [EQUALS]
 		if (other === this) return true;
-		if (this.size !== other.size) return false;
-
-		for (const [k, v] of this) {
-			if (!other.has(k) || !sameValue(other.get(k), v)) return false;
-		}
-
+		if (this.getSize !== other.getSize) return false;
+		for (const [k, v] of this) { if (!other.has(k) || !sameValue(other.get(k), v)) return false; }
 		return true;
 	}
 	static fromObject<X extends Record<S, A>>(obj: X): M2<S, X[keyof X]> {//      [FROMOBBJ]

@@ -1,7 +1,7 @@
 export const rv = (v) => typeof v === "function" ? v() : v;
 export const sameValue = (a, b) => Object.is(a, b) || (a instanceof Date && b instanceof Date && +a === +b);
 export class O2 {
-    #data = Object.create(null);
+    data = Object.create(null);
     f = this.forEachKV; //                                                    [FOR EACH]
     #subs;
     #hist;
@@ -16,10 +16,10 @@ export class O2 {
         if (!entries)
             return;
         for (const [k, v] of entries)
-            this.#data[k] = v;
+            this.data[k] = v;
     }
-    #rawHas(k) { return Object.prototype.hasOwnProperty.call(this.#data, k); }
-    #rawGet(k) { return this.#data[k]; }
+    #rawHas(k) { return Object.prototype.hasOwnProperty.call(this.data, k); }
+    #rawGet(k) { return this.data[k]; }
     #emit(e) {
         if (this.#batching > 0) {
             const pending = this.#pending[e.k];
@@ -82,14 +82,16 @@ export class O2 {
                 return this.#computeDerived(k, d);
             return d.value;
         }
-        return this.#rawGet(k);
+        //return this.#rawGet(k);
+        return this[k]; //?? this.data[k]
     }
     set(k, v) {
         this.#assertNotIterating("s");
         const next = rv(v);
         const has = this.h(k);
         const prev = has ? this.g(k) : undefined;
-        this.#data[k] = next;
+        // this.data[k] = next;
+        this[k] = next;
         this.#invalidate(k);
         this.#emit({ op: "set", k, v: next, prev: prev, has });
         return this;
@@ -101,14 +103,15 @@ export class O2 {
                 this.#computeDerived(k, d);
             return true;
         }
-        return this.#rawHas(k);
+        return Object.hasOwn(this, k) ?? Object.prototype.hasOwnProperty.call(this.data, k);
     }
     delete(k) {
         this.#assertNotIterating("delete");
         if (!this.h(k))
             return false;
         const prev = this.g(k);
-        delete this.#data[k];
+        // delete this.data[k];
+        delete this[k];
         this.#invalidate(k);
         this.#emit({ op: "del", k, prev, has: false });
         return true;
@@ -116,7 +119,7 @@ export class O2 {
     clear() {
         this.#assertNotIterating("clear");
         const entries = this.toArray();
-        this.#data = Object.create(null); //              one object swap, no per-key delete
+        this.data = Object.create(null); //              one object swap, no per-key delete
         for (const [k, prev] of entries) {
             this.#invalidate(k);
             this.#emit({ op: "del", k, prev, has: false });
@@ -132,7 +135,7 @@ export class O2 {
         return out;
     }
     get size() {
-        return Reflect.ownKeys(this.#data).length;
+        return Reflect.ownKeys(this.data).length;
     }
     [Symbol.iterator]() { return this.entries(); }
     on(fn) {
@@ -174,7 +177,7 @@ export class O2 {
         const next = rv(v);
         const has = this.h(k);
         const prev = has ? this.g(k) : undefined;
-        this.#data[k] = next;
+        this.data[k] = next;
         this.#invalidate(k);
         this.#emit({ op: "set", k, v: next, prev: prev, has });
         return this;
@@ -193,7 +196,7 @@ export class O2 {
         if (!this.h(k))
             return false;
         const prev = this.g(k);
-        delete this.#data[k];
+        delete this.data[k];
         this.#invalidate(k);
         this.#emit({ op: "del", k, prev, has: false });
         return true;
@@ -201,7 +204,7 @@ export class O2 {
     c() {
         this.#assertNotIterating("clear");
         const entries = this.toArray();
-        this.#data = Object.create(null); //              one object swap, no per-key delete
+        this.data = Object.create(null); //              one object swap, no per-key delete
         for (const [k, prev] of entries) {
             this.#invalidate(k);
             this.#emit({ op: "del", k, prev, has: false });
@@ -285,8 +288,8 @@ export class O2 {
     *entries() {
         this.#iterating++;
         try {
-            for (const k of Reflect.ownKeys(this.#data))
-                yield [k, this.#data[k]];
+            for (const k of Reflect.ownKeys(this.data))
+                yield [k, this.data[k]];
         }
         finally {
             this.#iterating--;
@@ -295,7 +298,7 @@ export class O2 {
     *keys() {
         this.#iterating++;
         try {
-            for (const k of Reflect.ownKeys(this.#data))
+            for (const k of Reflect.ownKeys(this.data))
                 yield k;
         }
         finally {
@@ -305,8 +308,8 @@ export class O2 {
     *values() {
         this.#iterating++;
         try {
-            for (const k of Reflect.ownKeys(this.#data))
-                yield this.#data[k];
+            for (const k of Reflect.ownKeys(this.data))
+                yield this.data[k];
         }
         finally {
             this.#iterating--;
@@ -504,13 +507,11 @@ export class O2 {
             out[k] = v;
         return out;
     }
-    toObjectFast() {
-        return { ...this.#data };
-    }
-    snapshot() { return this.toObjectFast(); } //      handy name for hook/selector use
-    toJSON() { return this.toObjectFast(); } //     JSON.stringify(store) just works
+    toObjectFast() { return { ...this.data }; } //                            bulk native copy, skips the iterator entirely
+    snapshot() { return this.toObjectFast(); } //                                     handy name for hook/selector use
+    toJSON() { return this.toObjectFast(); } //                                       JSON.stringify(store) just works
     select(fn) {
-        return fn(this.#data);
+        return fn(this.data);
     }
     patch(partial) {
         return this.batch(() => {
@@ -518,9 +519,9 @@ export class O2 {
                 this.s(k, partial[k]);
         });
     }
-    toValues() { return A2.from(this.values()); } //                 [TOVALUES]
-    toKeys() { return A2.from(this.keys()); } //                       [TOKEYS]
-    toArray() { return A2.from(this.entries()); } //             [TOARRAY]
+    toValues() { return A2.from(this.values()); } //                                 [TOVALUES]
+    toKeys() { return A2.from(this.keys()); } //                                     [TOKEYS]
+    toArray() { return A2.from(this.entries()); } //                            [TOARRAY]
     group(fn) {
         const out = new O2();
         for (const [k, v] of this)
@@ -543,7 +544,7 @@ export class O2 {
     }
     static fromObject(obj) {
         const out = new O2();
-        out.#data = { ...obj }; //            direct copy, no per-key emits
+        out.data = { ...obj }; //            direct copy, no per-key emits
         return out;
     }
     static fromEntries(entries) {
@@ -551,7 +552,30 @@ export class O2 {
     }
     static from(source) {
         const out = new O2();
-        out.#data = source instanceof O2 ? { ...source.#data } : { ...source };
+        out.data = source instanceof O2 ? { ...source.data } : { ...source };
         return out;
     }
 }
+/**class O3<Z = A, X = U> {
+ constructor(entries?: I<readonly [Z, X]>) {
+     if (!entries) return;
+     for (const [k, v] of entries) (this as A)[k] = v as A;
+ }
+ get(key: Z) { return (this as A)[key]; }
+ set(key: Z, value: X) { (this as A)[key] = value; }
+ delete(key: Z) { delete (this as A)[key];  }
+ has(key: S) { return Object.hasOwn(this, key);  }
+}
+
+const o3 = new O3<S, A>()
+o3['key'] = 'value'
+o3.set('key2', 'value2')
+
+const key = o3['key']
+console.log('key', key)
+const key1 = o3['key2']
+console.log('key1', key1)
+const key2 = o3.get('key2')
+console.log('key2', key2)
+const key21 = o3.get('key')
+console.log('key21', key21) */

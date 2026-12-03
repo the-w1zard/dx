@@ -1,9 +1,17 @@
 export declare const rv: <T>(v: UF<T>) => T;
 export declare const sameValue: (a: A, b: A) => B;
-export declare class M2<H = A, T = A> extends Map<H, T> implements M2I<H, T> {
+export declare class M2<H = A, T = A> implements M2I<H, T> {
     #private;
-    f: (callbackfn: (value: T, key: H, map: Map<H, T>) => void, thisArg?: any) => void;
+    f: (callbackfn: (value: T, key: H, map: M2<H, T>) => V, thisArg?: A) => V;
+    constructor(entries?: Iterable<readonly [H, T]> | null);
     [Symbol.iterator](): MapIterator<[H, T]>;
+    get(k: H): T | UD;
+    set(k: H, v: T): this;
+    delete(k: H): B;
+    has(k: H): B;
+    forEach(callbackfn: (value: T, key: H, map: M2<H, T>) => V, thisArg?: A): V;
+    clear(): V;
+    get getSize(): N;
     on(fn: Sub<H, T>): () => V;
     off(fn: Sub<H, T>): V;
     batch(fn: () => V): this;

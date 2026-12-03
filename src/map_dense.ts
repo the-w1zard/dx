@@ -13,7 +13,7 @@ export class M2DI<Key=A, V = number> {
     }
 
     get size(): N {
-        return this.#size + (this.#odd === null ? 0 : this.#odd.size);
+        return this.#size + (this.#odd === null ? 0 : this.#odd.getSize);
     }
     get capacity(): N {
         return this.#vals.length;
@@ -66,41 +66,41 @@ export class M2DI<Key=A, V = number> {
         this.#size = 0;
         this.#odd?.clear();
     }
-    *keys(): MapIterator<N> {
-        const l = this.#live,
-            n = l.length;
-        for (let k = 0; k < n; k++) if (l[k] === 1) yield k;
-        if (this.#odd !== null) yield* this.#odd.keys() as MapIterator<N>;
-    }
-    *values(): MapIterator<V> {
-        const l = this.#live,
-            n = this.#size;
-        if (this.#odd?.size) {
-            const odd = [...this.#odd.values()];
-            let seen = 0;
-            for (let k = 0; k < l.length && seen < n; k++)
-                if (l[k] === 1) {
-                    seen++;
-                    yield this.#vals[k] as V;
-                }
-            yield* odd;
-            return;
-        }
-        let seen = 0;
-        for (let k = 0; k < l.length && seen < n; k++)
-            if (l[k] === 1) {
-                seen++;
-                yield this.#vals[k] as V;
-            }
-    }
-    *entries(): MapIterator<[N, V]> {
-        const l = this.#live;
-        for (let k = 0; k < l.length; k++) if (l[k] === 1) yield [k, this.#vals[k] as V];
-        if (this.#odd !== null) yield* this.#odd.entries() as MapIterator<[N, V]>;
-    }
-    [Symbol.iterator](): MapIterator<[N, V]> {
-        return this.entries();
-    }
+/**    *keys(): MapIterator<N> {
+ const l = this.#live,
+     n = l.length;
+ for (let k = 0; k < n; k++) if (l[k] === 1) yield k;
+ if (this.#odd !== null) yield* this.#odd.keys() as MapIterator<N>;
+}
+*values(): MapIterator<V> {
+ const l = this.#live,
+     n = this.#size;
+ if (this.#odd?.getSize) {
+     const odd = [...this.#odd.values()];
+     let seen = 0;
+     for (let k = 0; k < l.length && seen < n; k++)
+         if (l[k] === 1) {
+             seen++;
+             yield this.#vals[k] as V;
+         }
+     yield* odd;
+     return;
+ }
+ let seen = 0;
+ for (let k = 0; k < l.length && seen < n; k++)
+     if (l[k] === 1) {
+         seen++;
+         yield this.#vals[k] as V;
+     }
+}
+*entries(): MapIterator<[N, V]> {
+ const l = this.#live;
+ for (let k = 0; k < l.length; k++) if (l[k] === 1) yield [k, this.#vals[k] as V];
+ if (this.#odd !== null) yield* this.#odd.entries() as MapIterator<[N, V]>;
+}    [Symbol.iterator](): MapIterator<[N, V]> {
+    return this.entries();
+}*/
+ 
     forEach(fn: (v: V, k: N, m: M<N, V>) => V, thisArg?: U) {
         const l = this.#live;
         for (let k = 0; k < l.length; k++) if (l[k] === 1) fn.call(thisArg, this.#vals[k] as V, k, this as U as Map<N, V>);

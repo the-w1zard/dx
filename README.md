@@ -5,14 +5,22 @@
 <h3 style="font-size:26px;">DX: <span style="font-size:18px;" >The Wizard's Arsenal</span></h3>
 
 <p align="left"><em>The most opinionated platform... ever.</em></p>
+<p align="left"><em>Paradoxically... the least opinionated platform... ever.</em></p>
 <p align="left"><em>Trust me... I'm a fucking wizard... 🧙</em></p>
 <p align="left">Platforms stats:</p>
-<p align="left">
-<img src="https://img.shields.io/badge/LINES OF CODE- 10,300,000-95ED27?style=flat">
+<p align="left"> 
+<img src="https://img.shields.io/badge/TOTAL WORDS - 144,110,764-95ED27?style=flat">
+<img src="https://img.shields.io/badge/TOTAL LOC - 38,458,434-95ED27?style=flat">
+<img src="https://img.shields.io/badge/TOTAL FILES - 74,921-95ED27?style=flat">
+<img src="https://img.shields.io/badge/DEVS - 1-95ED27?style=flat">
 <img src="https://img.shields.io/badge/FEATURES- UNKNOWN-95ED27?style=flat">
 <img src="https://img.shields.io/badge/REACTS RULES ON HOOKS- 0-95ED27?style=flat">
 <img src="https://img.shields.io/badge/DISRUPTORS- 18+-95ED27?style=flat">
 <img src="https://img.shields.io/badge/MESSAGE QUEUES- 5-95ED27?style=flat">
+<img src="https://img.shields.io/badge//src REQUIREMENTS- 0-95ED27?style=flat">
+<img src="https://img.shields.io/badge/TAILWIND THEMES- 64,000,000,000,000,000,000-95ED27?style=flat">
+<img src="https://img.shields.io/badge/UI COMPONENTS- 3300+-95ED27?style=flat">
+<img src="https://img.shields.io/badge/Route & Comp Themes- 278-95ED27?style=flat">
 </p>
 <p align="left">VSCode ext:</p>
 <p align="left">
@@ -20,21 +28,23 @@
 <img src="https://img.shields.io/badge/SIDEBARS- 160+-95ED27?style=flat">
 <img src="https://img.shields.io/badge/PRODUCT ICONS- 651-95ED27?style=flat">
 <img src="https://img.shields.io/badge/FILE ICONS- 454-95ED27?style=flat">
-<img src="https://img.shields.io/badge/VSCode Extentions- 82+-95ED27?style=flat">
+<img src="https://img.shields.io/badge/VSCode Extensions- 82+-95ED27?style=flat">
 <img src="https://img.shields.io/badge/FEATURES- SHIT TONNE-95ED27?style=flat">
 </p>
 <p align="left">Small but powerful repos worth checking out:</p>
 <p align="left">
 
-- [![🧙 Alias Types](https://img.shields.io/badge/Alias%20Types-000000.svg?style=flat&logo=typescript&logoColor=white)](https://github.com/the-w1zard/alias_types) <a href="https://www.npmjs.com/package/@the-w1zard/alias_types"><img src="./icons/npm.png" alt="alias_types" width="20" height="20"></a>
-- [![🧙 The Cloud](https://img.shields.io/badge/%F0%9F%A7%99%20App%20Store-000000.svg?style=flat)](https://github.com/the-w1zard/app_store)  <a href="https://www.npmjs.com/package/@the-w1zard/store"><img src="./icons/npm.png" alt="app_store" width="20" height="20"></a>
-- [![🧙 The Cloud](https://img.shields.io/badge/%F0%9F%A7%99%20DX-95ED27.svg?style=flat)](https://github.com/the-w1zard/dx) <a href="https://www.npmjs.com/package/@the-w1zard/dx"><img src="./icons/npm.png" alt="dx" width="20" height="20"></a>
-- [![🧙 The Cloud](https://img.shields.io/badge/%F0%9F%A7%99%20Temporal%20Shift-77AA99.svg?style=flat)](https://github.com/the-w1zard/temporal_shift) <a href="https://www.npmjs.com/package/@the-w1zard/temporal_shift"><img src="./icons/npm.png" alt="temporal_shift" width="20" height="20"></a>
-- [![🧙 The Cloud](https://img.shields.io/badge/%F0%9F%A7%99%20The%20Cloud-02303A.svg?style=flat)](https://github.com/the-w1zard/the_cloud)  <a href="https://www.npmjs.com/package/@the-w1zard/the-cloud"><img src="./icons/npm.png" alt="app_store" width="20" height="20"></a>
-- [![🧙 SINGULARITY](https://img.shields.io/badge/%F0%9F%A7%99%20SINGULARITY-02303A.svg?style=flat)](https://github.com/the-w1zard)  
-- [![🧙 Sometimes,%20my%20genius...%20It%20generates%20gravity.](https://img.shields.io/badge/%F0%9F%A7%99%20Sometimes,%20my%20genius...%20It%20generates%20gravity.-4285F4.svg?style=flat)](https://github.com/the-w1zard)  
-- [![🧙 The Wizard](https://img.shields.io/badge/%F0%9F%A7%99%20Coming%20Soon:%20The%20Wizard%20Ed.-7F52FF.svg?style=flat)](https://github.com/the-w1zard)  
-- [![🧙 Hadron Particle Disruptor](https://img.shields.io/badge/%F0%9F%A7%99%20Coming%20Soon:%20Hadron%20Particle%20Disruptor-23ED8B00.svg?style=flat)](https://github.com/the-w1zard)  
+- [![🧙 ALIAS TYPES](https://img.shields.io/badge/Alias%20Types-95ED27.svg?style=flat&logo=typescript)](https://github.com/the-w1zard/alias_types) <a href="https://www.npmjs.com/package/@the-w1zard/alias_types"> <img src="./icons/npm.png" alt="alias_types" width="20" height="20"></a>
+- [![🧙 MESSAGE QUEUE](https://img.shields.io/badge/%F0%9F%A7%99%20Message%20Queue-545454.svg?style=flat)](https://github.com/the-w1zard/mq) <a href="https://www.npmjs.com/package/@the-w1zard/mq"><img src="./icons/npm.png" alt="app_store" width="20" height="20"></a>
+- [![🧙 DX](https://img.shields.io/badge/%F0%9F%A7%99%20DX-95ED27.svg?style=flat)](https://github.com/the-w1zard/dx) <a href="https://www.npmjs.com/package/@the-w1zard/dx"><img src="./icons/npm.png" alt="dx" width="20" height="20"></a>
+- [![🧙 Sometimes,%20my%20genius...%20It%20generates%20gravity.](https://img.shields.io/badge/%F0%9F%A7%99%20Sometimes,%20my%20genius...%20It%20generates%20gravity.-545454.svg?style=flat)](https://github.com/user-attachments/assets/2bd8f317-7410-4dc0-a619-afd67b21fac2) <a href="https://github.com/user-attachments/assets/2bd8f317-7410-4dc0-a619-afd67b21fac2"><img src="./icons/npm.png" alt="dx" width="20" height="20"></a>
+- [![🧙 TEMPORAL SHIFT](https://img.shields.io/badge/%F0%9F%A7%99%20Temporal%20Shift-95ED27.svg?style=flat)](https://github.com/the-w1zard/temporal_shift) <a href="https://www.npmjs.com/package/@the-w1zard/temporal_shift"><img src="./icons/npm.png" alt="temporal_shift" width="20" height="20"></a>
+- [![🧙 THE CLOUD](https://img.shields.io/badge/%F0%9F%A7%99%20The%20Cloud-545454.svg?style=flat)](https://github.com/the-w1zard/the_cloud) <a href="https://www.npmjs.com/package/@the-w1zard/the-cloud"><img src="./icons/npm.png" alt="app_store" width="20" height="20"></a>
+- [![🧙 THE REGISTRY](https://img.shields.io/badge/%F0%9F%A7%99%20The%20Registry-95ED27.svg?style=flat)](https://github.com/the-w1zard/the-registry) <a href="https://www.npmjs.com/package/@the-w1zard/the-registry"><img src="./icons/npm.png" alt="app_store" width="20" height="20"></a>
+- [![🧙 THE WIZARD SIGNALS](https://img.shields.io/badge/%F0%9F%A7%99The%20Wizard%20Signals-545454.svg?style=flat)](https://github.com/the-w1zard/signals) <a href="https://www.npmjs.com/package/@the-w1zard/signals"><img src="./icons/npm.png" alt="app_store" width="20" height="20"></a>
+- [![🧙 THE WIZARD](https://img.shields.io/badge/%F0%9F%A7%99%20Coming%20Soon:%20The%20Wizard%20Ed.-95ED27.svg?style=flat)](https://github.com/the-w1zard)
+- [![🧙 SOLUTIONS](https://img.shields.io/badge/%F0%9F%A7%99%20Solutions-545454.svg?style=flat)](https://github.com/the-w1zard/solutions) <a href="https://www.npmjs.com/package/@the-w1zard/solutions"><img src="./icons/npm.png" alt="solutions" width="20" height="20"></a>
+- [![🧙 HLC](https://img.shields.io/badge/%F0%9F%A7%99%20HLC-95ED27.svg?style=flat)](https://github.com/the-w1zard/hlc) <a href="https://www.npmjs.com/package/@the-w1zard/hlc"><img src="./icons/npm.png" alt="hlc" width="20" height="20"></a>
 </p>
 <p align="left">The goal? To remove all friction, from everything.</p>
 </div>
@@ -44,14 +54,25 @@
 <span  style="font-family: monospace"> 
 
 
+
+
 > [!NOTE] TLDR
 >
-> Take what is currently... lacking in the ux dept. and give it the updates they desperatly need.
-
-
+> Take what is currently... lacking in the ux dept. and give it the updates they desperatly need.***
+>
+> There has been a recent and massive finding where, changes to M2 and O2 have been made. But more importantly, it changes M2 in a way that violates the above statement... FOR A VERY GOOD REASON. M2 now becomes, the every day map to reach for. Since users do not have to pay the 1% edge use case, each and every single time you reach for it to use AND every time it runs in your app. Making map itself, more of a specialty edge case only solution to reach for. Within the object section is a from ground zero to shipped of the entire process. It contains benches and goes over just how much taxes we have paid for map. 
+>
+> The differnce is SO extreme, that I have already nuked Map out of every single app that I code in.
+>
+> - M2: Original functionality has now been entirely swapped out.
+> - 02: Leaving the solutions original functionality alone, which in effect turns it into the cold path as it does do some more work that is required. Meanwhile, the previously implemented api surface are which had turned it into a search and replace to swap out Map without the need to change each calls sites usage. Which turned out greater than I had hope. Get, set, delete, etc include the new execution path.
 
 </span>
 
+ 
+ 
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [TOC] 🧙 <span style="font-size: 10.5px ;"> 'pew pew'⇦✦──⇦✦──✦──✦──←<span>   <span></span> </strong></summary>
 
 
 <ul style="list-style: none; padding-left: 0;">
@@ -80,6 +101,11 @@
   <li><a href="#ws2--weakset">WS2 — WeakSet</a></li>
   <li><a href="#dlc--section">DLC Section</a></li>
 </ul>
+
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [INSTALL] 🧙  </span> </strong></summary>
+
 
 > [!IMPORTANT] To improve your ux/dx to an even greater degree...
 >
@@ -121,7 +147,10 @@ tsconfig.json/paths
   "#dx": ["@the-w1zard/dx"],
 }
 ```
-## `M2` — Map
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [M2 - MAP] 🧙  </span> </strong></summary>
+
 
 > [!NOTE] 
 >
@@ -950,6 +979,15 @@ M2.fromEntries([["a", 1], ["b", 2]]);
 // M2.from
 M2.from(new Map([["a", 1]]));
 ```
+
+</details>
+
+
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [D2 - DATE] 🧙  </span> </strong></summary>
+
+
 ## `D2` — Date
 
 Date gives you a timestamp. D2 gives you a date you can actually work with.
@@ -1288,6 +1326,11 @@ range.toArray();
 // R2II
 R2II("2024-01-01", "2024-01-31"); // convenience factory → R2
 ```
+
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [NESTED] 🧙  </span> </strong></summary>
+
 ## `nested` — Nested Map Storage
 
 <details><summary><strong><span style="font-size: 16px; font-family: monospace">[SOURCE]</span> </strong></summary>
@@ -1722,39 +1765,7 @@ That removes an entire category of wiring pain:
 
 A registry’s core value is exactly this: centralized lookup without forcing consumers to know how or where the underlying instance was created. 
 
-## Why `WAR_ROOOM` is the proof
 
-`WAR_ROOOM` is not just using the registry—it is **living inside it**.
-
-Look at what it resolves:
-
-```ts
-this._meta
-this._signals
-this._context
-this._atoms
-this._bus
-this._listeners
-this._waiters
-this._components
-this._batches
-this._batchQueue
-this._history
-this._scopes
-this._persistent
-```
-
-Every one of those is a named compartment in the same hierarchical universe. The class does not need to construct and manage dozens of disconnected globals; it resolves them by address.
-
-That is why it scales. You can add a new concern without redesigning the object:
-
-```ts
-this._telemetry = this.tracer("_telemetry", this.m, this.r);
-this._plugins = this.map("_plugins", this.m, this.r);
-this._featureFlags = this.map("_featureFlags", this.m, this.r);
-```
-
-The registry absorbs it. No new global, no new wiring layer, no new ownership ceremony.
 
 ## The killer capability
 
@@ -3061,6 +3072,153 @@ console.log(tasks.$history());
 unsub();
 ```
 
+> [!IMPORTANT] Just gonna call it what it is... this is fucked up javascript...
+>
+> Personally, and I have no problem admitting this, but I had no idea that this was a thing. I have NEVER, not once, seen a single blog post, tweet, not even fucking pidgen mail with a clift note... GIVE ME FUCKING SOMETHING.
+>
+> But no... 
+>
+> [JAVASCRIPT] *huddling in groups pointing and giggling...* Haha, you stupid fucker... HEY BOIS! WE GOT ANOTHER ONE... Look at this dumb fuck... look, look, look at what hes doing... OH, hes gonna try to get the value... AND ITS UNDEFINED HAHAHA!!
+>
+> ... *looks around with annoyed face* like... fuck off... more importantly... wwwhyyyy?
+>
+> If you have used O2, and haven't witnessed or been plagued with this weird, I don't even know what to call it. Even weirder, this is the only one in the module that really is a problem. 
+>
+> Basically, because I don't know how to technically explain it as I am still learning about and I wanted to atleast let you know rather than you go down the rabbit holes as the hulk. Trying to figure some stupid thing out, pissed and angry as you go farther and farther down. 
+>
+> But there is essentially 2 data stores with this classes where the actual value ends up, and they are not bridged and there does not seem to be a way to connect the two... or sync them?... I might be able to sync... Fuck, now that code if it were to happen would look so fucking dumb.
+>
+> Since it is an obj, naturally...
+>
+> ```tsx
+> o2[key] = value
+> const value = o2[key]
+> ```
+> ... Right? And... this works, btw.
+> 
+> ```tsx
+> const value = o2.get(key)
+> ```
+> Don't even ask... as I do not have an answer yet, but that returns undefined... Despite the fact that 2 lines up, the value was set... SHIT GETS WEIRDER THOUGH
+> 
+> 
+> ```tsx
+> o2.data[key] = value
+> const value = o2.data[key]
+> const value2 = o2.get(key)
+> ```
+>
+> ... please make this... make sense to me... Why the fuck does that work though?... IT STILL CANNOT ACCESS THE VALUES IN THE HIDDEN BRACKET STORE... God forbid, you know... that WE JUST ACCESS THE FUCKING VALUE WE JUST SET...
+>
+> I promise, when I find out... I will update it here to fill you in and I am hoping it is accompanied with a fix. Oh... and const value = o2.data[key] is actually faster than .get... *rolls eyes*... OFCOURSE... why wouldn't it be right? Whenever I see shit like this pop up... I know, that for a fact... this is 100% due to fucking dev laziness. How old is this fucking fn? No does on this, at the very least? No, because... why the fuck would we need that shit. I have never even... heard whispers of this happening. I don't even get search results to provide sources to read.
+>
+> Yes, I know that it is storing the value on the instance itself, but don't fucking sit there and say, 'it isn't a hidden store'... point to it then mother fucker... and just simply pointing to the class itself... no man lol. It is a hidden store, IF A END USER COMES BY AND LOOKS AT THAT CLASS... CAN THAT PERSON VISIBLY FUCKING SEE THAT YOU ARE INFACT USING THE INSTANCES STORE AND STORING VALUES THERE INSTEAD OF STORING THE VALUE WITHIN A FIELD IN THE CLASS ITSELF?
+>
+> THERE IS ZERO DOCUMENTATION, stating that... 'OH, if you would like to store... basically, whatever fucking value you can think of, you do not need to define a public, private or hashed class field... instead you can in fact use brackets to store the value on the instance itself.' That line, does not exist... haha.
+>
+> [UPDATE] I cannot fucking beleive this works... I am... speechless, as I was just fucking around with the class just trying dumb things over and over again. Because, if it is a dumb thing that you are probing at... I have been VERY successful when, in order to learn more about dumb things... I simply get on their level... and SIMPLY JUST DO DUMB THINGS BACK TO IT... and this just gave me such a big dick idea, omg... if this idea works. Till the end of time, I will be shaking my head on this one. And I will try to call this becuase... I think this will actually work.
+>
+> ```tsx
+>    get(key) {
+>         return this[key];
+>     }
+> 
+>     set(key, value) {
+>         this[key] = value;
+>     }
+> 
+>     delete(key) {
+>         delete this[key];
+>     }
+> 
+>     has(key) {
+>         return Object.hasOwn(this, key);
+>     }
+> ```
+> 
+> This is the thing, where when I look at it, 'like... really... your fucking with me right?'
+>
+> This module is now instantly... in a very unique and special position. Take for example javascript maps, which when benched they are roughly 8-10 slower than an object. Unless, you are doing something REALLY WEIRD with you obj key and or value, obj is faster. I will have to do more tests, on the above snippet, but it returned the value. But why not bring this over... to map? Nothing is stopping us, right? We keep the api, exactly the way it is now... No reason to change that, but just... simply store the values using brackets and place them in the instance instaed of anywhere else... WHILE, the bench won't be EXACTLY MATCHING direct hot path obj fns... but instead of a 8-10x difference, it wil be a... 5-10% difference, if I had to guess. Which begs to question, if storing values... in the instance WAS IN FACT INTENTIONAL... then why the fuck is map so slow? Why didn't they just... do what I just laid out?... I am not a javascript engineer, so I am imagining that they are A LOT smarter than I am, when it comes to all things javascript. How is it that they missed this oppurtuniry?... hmmmm?... Because right there... TELLS ME, THAT THIS WAS NOT IN FACT, INTENTIONAL. If it were, the devs wouldn't have such a massive delta between map and obj, since this closes it in a way... dude, look at the amount of code there... this, your getting for free. Why the fuck did they not do this?
+>
+> Better yet, after seriously reviewing EXACTLY what it is map buys you... By far the best, most clear example where 99% of the users, every time they use it, they pay a 1% edge case tax. And honestly, dude... the tax here is fucking expensice. It is so expensive, that right after reviewing the list... I instantly made up my mind on whether to actually push this same idea into map. If you want that !% thing... simply, go use map... LOL. It is in fact still there for you to use, where as M2... will be the solution that, if you do NOT want to pay that tax anymore and STILL HAVE THE EXACT API... well... here it is.
+>
+> Well, lets find out if my theories and ideas area actually correct, or in fact I am bat shit crazy and couldn't be any more wrong! haha.
+>
+> [AFTER TESTING] ... *Staring at the screen, at a loss for words*...
+>
+> I... I'm not going to comment on it any further. But... but it in fact 100% works, which means maps api WILL be getting updated... Like... *shrugs* I'm just going to drop the tested example, which... I did get a second source to test this as well, as I thought I was just going fucking crazy.
+>
+> ```tsx
+>  class O3<Z = A, X = U> {
+>      constructor(entries?: I<readonly [Z, X]>) {
+>          if (!entries) return;
+>          for (const [k, v] of entries) (this as A)[k] = v as A;
+>      }
+>      get(key: Z) { return (this as A)[key]; }
+>      set(key: Z, value: X) { (this as A)[key] = value; }
+>      delete(key: Z) { delete (this as A)[key]; }    
+>      has(key: S) { return Object.hasOwn(this, key); }
+>  }
+>  
+>  const o3 = new O3<S, A>()
+>  o3['key'] = 'value'
+>  o3.set('key2', 'value2')
+>  
+>  const key = o3['key']
+>  console.log('key', key)
+>  const key1 = o3['key2']
+>  console.log('key1', key1)
+>  const key2 = o3.get('key2')
+>  console.log('key2', key2)
+>  const key21 = o3.get('key')
+>  console.log('key21', key21)
+> ```
+>
+> It actually works. I don't know what else to say about it. Took 15 mins of poking at it dumbly to find, btw. If someone reads this, and knows of THE ACTUAL DOCUMENTATION, DOCUMENTING THIS... and I do not mean, a dev hand waving it, like ACTUAL documentation explaining it and going over this. And... do not just fucking say, 'Oh well, javascript just sees it as an object.' If, that were true... first off, I wouldn't have gotten the errors that I did, and honestly, if you take that exact snippet right there... its riddled with errors. Fucking typescript is having heart palpatations... BUT, I ran it anyways... worked, and then had someone else run it for a REAL sanity check. Worked.
+>
+> Secondly... this is the more obvious one... you would see this use in the wild. I HAVE NEVER SEEN, (this as A)[key]... because I would immediatly look at it and be like, 'where is this fucker... trying to save that value? Narnia?... Like wtf is going on here...' Because... without the ( as A)... THE EDITOR AND TYPESCRYPT IS FUCKING SCREAMING AT YOU, lol, nothing here wants this to work... haha.
+>
+> 'class is just an object...' I am going to end that argument right now very easly, because... I said it earlier, several times, in terms of myself being a dev, I am a weird one... And I go into node modules, traverse into and ACTUALLY FUCKING READ LINE BY FUCKING LINE exactly what class is and does, objs, maps, arrays... MULTIPLE TIMES... In addition to that, the node module and its source code, is actually the first stop I make... WAY BEFORE reading the solutions actual docs. I still open them all the time, there is ZERO fucking indication about using the instance as a store, or even the argument where, 'class is an obj'... So, fucking pulling my pants up on this one because... this is going to be either, a long and deep rabbit hole... or I am going to jump in and slam head first into the ground because... there is in fact no fucking rabbit hole to start with.
+>
+> Hours... and hours, 13 ai engines... there is not even a finger hold... to grab onto in terms of finding something in relation to the above. Which means, I have more documentation on this feature than the entire internet combined. Obviously, this is at the time of writing... who knows, maybe someone at javascript comes by this, reads it and... actually puts a doc out on it, doubt it... but you just never know.
+>
+> cmon... you think I was going to just leave it at that and not fucking bench this thing? LOL... This one, I am going to be benchingreally methodically, multiple machines running entirely different hardware. It is a very small surface area, but this is the type of thing that annoys the shit out of me where, every day... 99% of users, and I wouldn't even be surprised if the number is actually higher, are reaching for and using map and yes, it comes with a fancy list of things it promises... but how many people actually use them? Meanwhile, the rides admission is very expensive, and I wouldn't be as annooyed... if the tax wasn't as high as it is.
+>
+> ... Well, despite there being... fucking no rabbit hole to traverse, ended up making my very own rabbit hole... and bruh... let me tell yuu my fellow devs... man, woman, wizards or witchs... does not matter... we have been straight up been getting fucked... in every hole by as many as that cna forcibly fit... for hours... I am genuinly shocked with the end result. 
+>
+> Apparently, my harness/bench is only good up till 3.9 BOPS... because we got... numbers WAY past that. New bench and harness was made. O2, and M2 was updated to include the new arch. NOW... before I actualy drop the table... I am not taking Map's number at the value that was actually produced in the test, because I have seen it higher, on the machine that it ran this bench on, so I will put a note at the bottom and help map... cheat just a little... because it fucking needs it, and despite that cheat more than 2xing the result it did finish with, it doesn't even help it in any regard.
+>
+> Both map and the new arch was placed on their respective fast paths, because when you want to know...EXACTLY, what is happening under the hood, and get a sense in what exactly how much ops its paying with... this is the only way. If you were to do what people typcailly do which is force all solutions but one... to take a hit in performance because it just is not doing what it is good at, before the bench even starts the result are invalid. 
+>
+> In addition to that, this bench is exetremly close to mine in the form of percentages because this machine is a lot newer than mine, so it is going to have much larger numbers. 
+>
+> The result is... such a large delta... even though I was actually doing things, before and during this happening... I am dropping everything, NUKING MAP... from every single app I have. Up till now, I was already doing that with the more imporant parts of the apps, but now... 'search and replace' every single app, and I am not even checking a single file before hitting replace. Enough of that, I present robin hood ( since hes giving all the taxes back to the every day user in the form of M2 )
+>
+> Median of 5 passes, in M lookups/s (Bun 1.4.4, shared 2-core VM, so small gaps are within noise):
+> 
+> | Workload | obj | Map | O3 `.get` | O3 dot | M2 `.get` | O2 `.get` | O2 dot |
+> |---|---|---|---|---|---|---|---|
+> | get @4 keys | 3382 | 148 | 2609 | 3325 | 3386 | 1666 | 3194 |
+> | get @16 keys | 3799 | 135 | 3814 | 3796 | 3792 | 1754 | 3791 |                           
+> | has @16 keys | 857 | 128 | 859 | 865 | 875 | 728 | 867 | 
+> | set @16 keys | 5350 | 136 | 7488 | 7305 | 6303 | 339 | 6742 | 
+> 
+> *IMO, 148 MOPS for map is too low of a number, and I have seen map hit 315 MOPS on the machine that this bench tested on. We can both agree that, map needs all the help it can get... so we will let it cheat here and just visualize that map instead got 315 MOPS down the entire col.*
+>
+> ... 👀 ... ppfffftt, even with letting map cheat, makes no difference... it got knocked out so hard, the hit made him tear through into another dimension. 7488 MOPS... Let us just ignore that for a moment, without actualy calculating it with a calc it easily avged between 3100-3500 MOPS.
+>
+> Which means, each time we reach out and use maps... anywhere, we are paying a tax of 3200 MOPS... entirely due to 1% ( Here I would argue it's even lower but, semantics ), edge case uses where code was placed in that does a ton more work to ensure it handles those edge cases. But fucking... I'm sorry, THAT IS TO LARGE OF A NUMBER FOR EVERY SINGLE OTHER USER TO PAY, EVERY DAY WE REACH FOR IT. Personally, I have not once reached out and used a 1% use case solution for map. Ever, and to make matters worse... I review and edit A LOT of peoples code. I have no fear, conerns... or anything else that would stop me from opening node modules, reading the code line by line, making edits for that app, closing it back up and running the update version. I do this ALL the time. I cannot even remember a single instance where I saw someone using map in a exotic fashion, because map is one of those things that, it shows up so much and in such large quantities that, if you were to pass a freak of fucking nature of a map... I would stop and try to figure out, what the fuck is this doing eere? Why is it doing the things that its doing? What POSSIBLE EDGE did this dev run into... that they needed this abomination? It is a regular occurance for me to do that with, a great many other things... but never map. Which means, for me anyways, I am paying tax for use cases that just do not exist in my realm.
+>
+> Which is the exact reason, Map... sorry bud, I am nuking you out of everything. And if I ever give an ai some code to fix some errors, if it has a single instance... of map, I wil refuse it in its entirety and make it start over.
+
+
+
+
+
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [A2 - ARRAY] 🧙  </span> </strong></summary>
+
 ## `A2` — Array
 
 `A2I` extends `Array` and adds collection helpers. Methods returning arrays generally return `A2I` instances.
@@ -3097,6 +3255,10 @@ unsub();
 Static helpers include `A2I.from()` and `A2I.of()`.
 
 
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [B2 - BOOLEAN BYTE] 🧙  </span> </strong></summary>
+
 ## `B2` — Bool Byte 
 
 `B2I` replaces boolean properties and boolean maps with a zero-allocation, PID-indexed `Uint8Array` lane. One byte per PID, no boxing, no `Map`, no per-entry allocation — `set`, `get`, and `toggle` are O(1) array stores, and `clear` is a single `fill(0)`.
@@ -3111,6 +3273,10 @@ Static helpers include `A2I.from()` and `A2I.of()`.
 | `clear()` | Zero every flag in place; no reallocation |
 | `flags` | The backing `Uint8Array`, indexed by PID |
 
+
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [E2 - ERROR] 🧙  </span> </strong></summary>
 
 ## `ER2` — Error
 
@@ -3128,6 +3294,10 @@ Static helpers include `A2I.from()` and `A2I.of()`.
 `ER2` accepts an optional message and standard `ErrorOptions`, including `cause`.
 
 
+
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [I2 - INTERATOR] 🧙  </span> </strong></summary>
 
 ## `I2` — Iterator
 
@@ -3167,6 +3337,10 @@ Static helpers include `A2I.from()` and `A2I.of()`.
 
 
 
+
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [M2B - MAP BYTE] 🧙  </span> </strong></summary>
 
 ## `M2B` — Map byte
 
@@ -3224,6 +3398,10 @@ Static helpers include `A2I.from()` and `A2I.of()`.
 | `from(map, cap, stride?)` | Create a map from another map |
 
 `cap`, `stride`, and `size` are exposed as readonly properties. `pidToSlot`, `slotToPid`, and `vals` are the backing arrays.
+
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [M2BIN - BINARY MAP] 🧙  </span> </strong></summary>
 
 ## `M2BIN` — Binary Map
 
@@ -3307,6 +3485,10 @@ The backing arrays grow automatically when a PID or dense slot exceeds the curre
 - Non-binary entries still need a fallback storage path.
 
 
+
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [M2D DENSE MAP] 🧙  </span> </strong></summary>
 
 ## `M2D` — Dense Map
 
@@ -3396,6 +3578,10 @@ Existing values and occupancy flags are copied into the expanded arrays, preserv
 - A fallback map is still needed for non-binary entries.
 
 
+
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [M2R - ROW MAP] 🧙  </span> </strong></summary>
 
 ## `M2R` — Row Map
 
@@ -3503,6 +3689,10 @@ Consequently, dense slot positions are not stable across deletions. Use `slotOf(
 - Zero-copy row views are desirable.
 
 
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [M2DISRUPTOR - MAP RAPTOR] 🧙  </span> </strong></summary>
+
 ## `M2Disruptor`
 
 > [!NOTE] Experimental Map Implementation
@@ -3575,6 +3765,10 @@ Consequently, dense slot positions are not stable across deletions. Use `slotOf(
 > It's finding ways to make the underlying transport do more of the work that would otherwise require additional machinery. The tracer particle is a particularly good example: a tiny addition to each entry potentially eliminates an entire category of centralized timekeeping and expiration overhead.
 >
 > That's the direction I'm exploring with this implementation. Keep the hot path small, keep the operations familiar, and let the ring do the heavy lifting.
+
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [MTRACER - MAP TRACER] 🧙  </span> </strong></summary>
 
 ## `MTracer` — Tracer Particle Map
 
@@ -3705,6 +3899,10 @@ The seven-lane configuration is simply the default. Both lane capacity and dial 
 
 The tracer particle is a small idea, but it changes how expiration is approached entirely. Instead of maintaining a clock alongside the data structure, the data structure becomes its own clock.
 
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [N2 - NUMBER] 🧙  </span> </strong></summary>
+
 ## `N2` — Number
 
 Numeric helpers return `N2I` for chaining unless otherwise indicated.
@@ -3752,6 +3950,10 @@ Numeric helpers return `N2I` for chaining unless otherwise indicated.
 
 
 
+
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [OTRACER - OBJECT TRACER] 🧙  </span> </strong></summary>
 
 ## `OTracer` — Object Tracer
 
@@ -3891,6 +4093,10 @@ t.foo; // 42 (deep-cloned on write, cloned again on read)
 
 ```
 
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [P2 - PROMISE] 🧙  </span> </strong></summary>
+
 ## `P2` — Promise
 
 Extends `Promise<T>` with chaining helpers, recovery, timing controls, and result conversion.
@@ -3928,6 +4134,10 @@ Static helpers:
 Chained operations return `P2` instances.
 
 
+
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [RE2 - REGULAR EXPRESSION] 🧙  </span> </strong></summary>
 
 ## `RE2` — Regular Expression
 
@@ -3988,6 +4198,10 @@ Chained operations return `P2` instances.
 
 
 
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [RES2 - REGULAR EXPRESSION STATIC] 🧙  </span> </strong></summary>
+
 ## `RES2` — Regular Expression Static
 
 `RECC2` is a callable regex factory with static builders, character-class helpers, composition methods, and ready-made pattern presets. It accepts strings, native `RegExp` instances, or existing `RE2_IF` instances and returns a `RE2_IF` implementation. It also exposes `escapeRegex` and `explainSource` helpers through its associated utilities.
@@ -4032,6 +4246,10 @@ Chained operations return `P2` instances.
 
 `seq()` wraps multi-character patterns when needed for concatenation and merges flags from its inputs. `alt()` creates a non-capturing alternation group and also merges input flags.
 
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [S - STRING] 🧙  </span> </strong></summary>
+
 ## `S2` — String
 
 Extends `String` with common string checks, transformations, parsing, and conversion helpers.
@@ -4068,6 +4286,10 @@ Extends `String` with common string checks, transformations, parsing, and conver
 
 Also inherits the native `String` API. `S2` is registered as a callable and constructible string wrapper.
 
+
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [ST2 - SET] 🧙  </span> </strong></summary>
 
 ## `SET2` — Set
 
@@ -4112,6 +4334,10 @@ Also inherits the native `String` API. `S2` is registered as a callable and cons
 | `from(values)` | Create a set from any iterable |
 
 
+
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [STRACER - SET TRACER] 🧙  </span> </strong></summary>
 
 ## `STracer` — Set Tracer
 
@@ -4228,6 +4454,10 @@ lane.reset(); // writes back to 0, fresh ring
 
 
 
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [SET2B - SET BINARY] 🧙  </span> </strong></summary>
+
 ## `SET2B` — Set Binary
 
 `SET2BI` is the dense, PID-indexed backing store for `SET2`. Membership lives in a `Uint8Array` (`flags[pid] → 0/1`), dense iteration walks `slots`, and `pidToIdx` gives O(1) delete via swap-remove. `cap` is the maximum PID; values outside `[0, cap)` read as absent.
@@ -4273,6 +4503,10 @@ lane.reset(); // writes back to 0, fresh ring
 | `fromObject(obj, cap?)` | Create a set from an object's values |
 | `fromEntries(entries, cap?)` | Create a set from the values of `[key, value]` pairs |
 | `from(pids, cap?)` | Create a set from any iterable of PIDs |
+
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [U82 - UNIT 8 ARRAY] 🧙  </span> </strong></summary>
 
 ## `U82` — Uint8Array
 
@@ -4320,6 +4554,10 @@ Extends `Array<T>` with collection access, transformations, set-like operations,
 Also inherits the native `Array` API. Static `from()` and `of()` return the enhanced array type.
 
 
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [USP2 - URL SERACH PARAMS] 🧙  </span> </strong></summary>
+
 ## `USP2` — URLSearchParams
 
 Extends `URLSearchParams` with typed value access, serialization, merging, and convenience methods.
@@ -4355,6 +4593,10 @@ Also exposes `size` and inherits the native `URLSearchParams` API.
 
 
 
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [WM2 - WEAKMAP] 🧙  </span> </strong></summary>
+
 ## `WM2` — WeakMap
 
 Extends `WeakMap<K, V>` with aliases, lazy initialization, conditional updates, and optional explicit key tracking.
@@ -4387,6 +4629,10 @@ Extends `WeakMap<K, V>` with aliases, lazy initialization, conditional updates, 
 
 
 
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [WS2 - WEAKSET] 🧙  </span> </strong></summary>
+
 ## `WS2` — WeakSet
 
 Extends `WeakSet<T>` with conditional membership, bulk operations, and optional explicit tracking.
@@ -4409,49 +4655,29 @@ Extends `WeakSet<T>` with conditional membership, bulk operations, and optional 
 **Tracking note:** Native `WeakSet` values are not enumerable. These helpers maintain a separate strong-reference `Set` for tracked values; tracked objects can therefore remain reachable until untracked or cleared.
 
 
-## Usage
-
-After the package's initialization module has executed, the registered globals can be used directly:
-
-```ts
-const values = new A2(1, 2, 2, 3, 4);
-
-values.unique().chunk(2);
-// [[1, 2], [3, 4]]
-
-new N2(42).clamp(0, 10).valueOf();
-// 10
-
-const cache = new M2<string, number>();
-cache.s("count", 1);
-cache.inc("count");
-// 2
-
-const iterator = new I2([1, 2, 3, 4]);
-iterator.filter(value => value % 2 === 0).toArray();
-// [2, 4]
-
-const error = ER2.from("Something failed");
-error.toJSON();
-```
-
-
-
+ 
 
 
 
 </div>
-<div style="font-size: 9px;  text-align: right">
+<br /> 
+
+# `DLC` — Section
+
+<div style="font-size: 9px;">
 
 
 
-## `DLC` — Section
 
 > [!IMPORTANT] 
 >
 > While the above section is the main charactor on this quest, as it attempt to improve the ux/dx in our every day lives, it doesn't mean he can't do any side quests at the same time. 
 >
 > The items that follow this section, while they may not be as useful or heavy hitting as the ones before it, they still find a way into improving our lives as devs... just a bit more.
+
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [BARRIER] 🧙  </span> </strong></summary>
 
 # `barrier`
 
@@ -4593,6 +4819,10 @@ Every "wait until N things happen" you've ever written by hand has had a shared 
 
 
 
+
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [CALL IF] 🧙  </span> </strong></summary>
 
 # `callIf`
 
@@ -4748,6 +4978,10 @@ const label = callIf(row, () =>
 
 
 
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [CLAMP] 🧙  </span> </strong></summary>
+
 # `clamp`
 
 > Constrain a number to a range. One line. Returns `value` if it's already inside `[min, max]`, otherwise returns the nearest bound.
@@ -4855,6 +5089,10 @@ const health = clamp(health - damage + heal, 0, maxHealth)
 
 
 .
+
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [DEFERRED] 🧙  </span> </strong></summary>
 
 # `deferred`
 
@@ -5068,6 +5306,10 @@ const { promise, resolve, reject } = Promise.withResolvers<T>()
 
 
 
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [EVALUATOR] 🧙  </span> </strong></summary>
+
 # `evaluator`
 
 > Classify any JavaScript value by shape. Returns a short string tag — `"thenable"`, `"async-iterable"`, `"map"`, `"plainObject"`, `"number"`, etc. — describing what the value *is*, not what it contains.
@@ -5187,6 +5429,10 @@ if (kind === "map") return Object.fromEntries(v)
 - **`instanceof` checks are realm-sensitive.** In a multi-realm environment (iframes, workers, `vm` contexts), `Map`, `Set`, `Date`, etc. from a different realm will fail their `instanceof` check. `Array.isArray` is cross-realm-safe; the `instanceof` checks are not.
 - **No `valueOf` / `toString` calls.** The classifier doesn't coerce, doesn't serialize. It only inspects shape.
 - **Thenables win over everything.** A `Map` with a `.then` method would be `"thenable"`, not `"map"`. This is by design — async-ness takes precedence.
+
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [FINALLY] 🧙  </span> </strong></summary>
 
 # `Finally`
 
@@ -5326,6 +5572,10 @@ return Finally(
 - **`fn` is called exactly once.** No retry, no reentrancy protection. Called once, per call to `Finally`.
  
 
+
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [SLEEP] 🧙  </span> </strong></summary>
 
 # `gate` / `reGate`
 
@@ -5481,6 +5731,10 @@ Same shape as `gate`, plus two things:
 - **`opened`** — a getter that reports whether the gate has been opened since the last reset. Useful for "did anything already happen while I was setting up?"
 
 
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [IGNORE ARG] 🧙  </span> </strong></summary>
+
 # `ignoreArg`
 
 > Adapt a zero-argument callback to an API that passes an argument. Wraps your function, discards whatever the caller sends, and invokes your function with no arguments.
@@ -5606,6 +5860,10 @@ const handlers = {
 }
 ```
 
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [INVOKE] 🧙  </span> </strong></summary>
+
 # `invoke`
 
 > Wrap a function so it can be used as an event handler. The wrapped function ignores whatever argument it's called with and invokes the original.
@@ -5724,6 +5982,10 @@ const handlers = {
 }
 ```
 
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [IS DEFINED] 🧙  </span> </strong></summary>
+
 # `isDefined`
 
 > A type guard that answers one question: is this thing neither `null` nor `undefined`? If yes, TypeScript narrows the type to remove both.
@@ -5834,6 +6096,10 @@ function process(x: string | null | undefined) {
 
 The distinction that matters: `isDefined` is about *presence*, not *truthiness*. `0` is defined. `""` is defined. Empty arrays are defined. Only the two nullish sentinels are "not defined."
 
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [IS NOT DEFINED] 🧙  </span> </strong></summary>
+
 # `isNotDefined`
 
 > Type guard for the nullish check. `false` when the value is neither `null` nor `undefined`; `true` when it's one of them. Pairs with `isDefined` as the inverted predicate.
@@ -5935,6 +6201,10 @@ function handle(x: string | null | undefined) {
 ```ts
 const invalid = rows.filter(r => isNotDefined(r.id))
 ```
+
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [LAZY] 🧙  </span> </strong></summary>
 
 # `Lazy`
 
@@ -6071,6 +6341,10 @@ return null              // never pays
 - **Synchronous.** The factory is called synchronously on the read. If the factory does async work, `.value` will be a `Promise<T>`, not `T` — `Lazy` does not unwrap promises.
 - **Not thread-safe in the traditional sense** — but JS is single-threaded, so concurrent readers can't race. Two readers in the same tick will both see the same result; whichever reads first pays the cost.
 - **No reset.** Once initialized, there's no way to clear the cache. Create a new `Lazy` if you need a new value.
+
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [ONCE] 🧙  </span> </strong></summary>
 
 # `once`
 
@@ -6222,6 +6496,10 @@ Both cache a single value forever. The difference is shape:
 
 Use `Lazy` when you want to pass the *value slot* around. Use `once` when you want to pass a *callable* around.
 
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [OR DEFAULT] 🧙  </span> </strong></summary>
+
 # `orDefault`
 
 > Return the value if it's neither `null` nor `undefined`. Otherwise return the fallback. One line, one operator, no ceremony.
@@ -6344,6 +6622,10 @@ function process(input: string | null | undefined) {
   return s.toUpperCase()   // s is string, no null check needed
 }
 ```
+
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [PATCH STATE] 🧙  </span> </strong></summary>
 
 # `patchState`
 
@@ -6484,6 +6766,10 @@ Use `setKey` when you're setting exactly one field — you get per-key type chec
 #### Differences from `setPrev`
 
 `setPrev` has two modes: single-key when `k` is provided, merge when it's not. `patchState` is only the merge mode. If you're using `setPrev` without a `k` every time, `patchState` is the clearer name for the same behavior.
+
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [RETRY WITH BACKOFF] 🧙  </span> </strong></summary>
 
 # `retryWithBackoff`
 
@@ -6711,6 +6997,10 @@ await retryWithBackoff({
 - **`onAttemptFailed` and `onGiveUp` are optional.** Defaults log to console. Pass a no-op to silence.
 
 
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [RUN WITH RETRY] 🧙  </span> </strong></summary>
+
 # `runWithRetry`
 
 > Run an async function, retry on failure with exponential backoff. Returns the function's value on success, `undefined` if every attempt failed. Logs each failed attempt with a label.
@@ -6888,6 +7178,10 @@ Retries on non-idempotent operations are dangerous. Use an idempotency key on th
 
 
 
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [EXECUTOR] 🧙  </span> </strong></summary>
+
 # `executor`
 
 > Serial task queue. Enqueue async functions; they run one at a time, in order, each waiting for the previous to settle before starting. Returns a promise for each task's own result, so callers get their value back normally.
@@ -7054,6 +7348,10 @@ await setup.idle
 - **No concurrency limit** beyond `1`. This is a strictly serial queue, not a pool.
 
 
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [SET KEY] 🧙  </span> </strong></summary>
+
 # `setKey`
 
 > Set a single key on object state via a React-style setter. Always uses the functional updater, so the previous state is never read from a stale closure.
@@ -7177,6 +7475,10 @@ const setAge = bind("age")
 `setKey` does only the first, with the key and value properly typed against the state shape. If you're reaching for `setPrev` with a key every time, use `setKey` instead — you get the same behavior with better types and a clearer name.
 
 Use `setPrev` when you're doing a merge (no key). Use `setKey` when you're setting exactly one field.
+
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [SET PREV] 🧙  </span> </strong></summary>
 
 # `setPrev` / `setPrevB`
 
@@ -7322,6 +7624,10 @@ setPrev(setForm, { name: "", email: "", error: undefined })
 - **Synchronous call to the setter.** The helper builds the functional updater and calls it. React schedules the actual state update.
 - **Idempotent within a tick.** Calling `setPrev(setter, "a", "x")` twice in the same render queues two updaters, each applied to the result of the previous. Both are correct.
 - **`prev` is captured by the closure.** The updater reads `prev` at the moment React invokes it, not at the moment the helper was called. That's the whole point.
+
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [SLEEP] 🧙  </span> </strong></summary>
 
 # `sleep`
 
@@ -7470,6 +7776,10 @@ await Promise.race([operation(), sleep(5000).then(() => { throw new Error("timeo
 
 
 
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [TIMED PROMISE] 🧙  </span> </strong></summary>
+
 # `timedPromise`
 
 > Race a promise against a timeout. If the promise settles first, you get its result. If the timeout fires first, you get a rejection with a clear message. The timer is always cleared, so a fast resolve doesn't leave a dangling `setTimeout` keeping the process alive.
@@ -7594,6 +7904,10 @@ try {
 
 
 
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [TO PROMISE] 🧙  </span> </strong></summary>
+
 # `toPromise`
 
 > Lift any value into a Promise. Same behavior as `Promise.resolve`, but with a name that says what the call site means: "turn this into a promise."
@@ -7699,7 +8013,11 @@ Different jobs, same neighborhood:
 
 `toPromise` is the honest, always-async version. `MaybePromise` is the chameleon that preserves sync identity when it can.
 
-# `tryCatch`
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [TRY CATCH] 🧙  </span> </strong></summary>
+
+## `tryCatch`
 
 > Run a function, get back a tuple. Either `[undefined, value]` on success or `[error, undefined]` on failure. No thrown exceptions escape. Ever.
 
@@ -7856,8 +8174,11 @@ const [e2, b] = await tryCatch(() => fetch("/x"))     // async fn
 ```
 
 No branching on which kind `fn` is. This is the same uniformity `MaybePromise` gives on the value side, applied to error capture.
+</details>
 
-# `unreachable`
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [UNREACHABLE] 🧙  </span> </strong></summary>
+
+## `unreachable`
 
 > A never-returning function for exhaustiveness checks. Call it in the `default` branch of a discriminated union switch, and TypeScript will fail compilation if a case is ever added without being handled.
 
@@ -8007,7 +8328,13 @@ function parseKind(raw: string): Kind {
 - **Throws a plain `Error`.** Not a custom class. If you want a typed `UnreachableError`, wrap it.
 - **Return type is `never`.** Assignable to any function's return type. Safe in expressions.
 
-# `wait_and_promise`
+
+</details>
+
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [WAIT AND PROMISE] 🧙  </span> </strong></summary>
+
+
+## `wait_and_promise`
 
 > Subscribe to a key, then check whether the condition is already true. If it is, resolve immediately with the current value. If not, wait for the subscription to fire. If neither happens before `timeoutMs`, reject.
 
@@ -8230,3 +8557,7 @@ const value = await wait_and_promise(250, key, isOpen, current)
 > [!NOTE]
 >
 > Obviously, you probably won't need build, dev, or check... but the remaining ones you do want, and trust me I was just as shocked as you probably are that it let me us '*' as a label for one of the scripts. And yes... it works perfectly, as you will never experience another failed push again when using this script. 
+
+</details>
+
+<br />
