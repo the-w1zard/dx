@@ -2,7 +2,6 @@ export declare const rv: <T>(v: UF<T>) => T;
 export declare const sameValue: (a: A, b: A) => B;
 export declare class O2<K extends PropertyKey = S, T = A> {
     #private;
-    data: Record<K, T>;
     f: (fn: (k: K, v: T, map: this) => void) => void;
     constructor(entries?: I<readonly [K, T]>);
     get(k: K): T | UD;
@@ -83,32 +82,4 @@ export declare class O2<K extends PropertyKey = S, T = A> {
     static fromEntries<K extends PropertyKey, T>(entries: I<readonly [K, T]>): O2<K, T>;
     static from<K extends PropertyKey, T>(source: O2<K, T> | Readonly<Record<K, T>>): O2<K, T>;
 }
-/**
- *
-class O3<Z = A, X = U> {
- constructor(entries?: I<readonly [Z, X]>) {
-     if (!entries) return;
-     for (const [k, v] of entries) (this as A)[k] = v as A;
- }
- get(key: Z) { return (this as A)[key]; }
- set(key: Z, value: X) { (this as A)[key] = value; }
- delete(key: Z) { delete (this as A)[key];  }
- has(key: S) { return Object.hasOwn(this, key);  }
-}
-
-const o3 = new O3<S, A>()
-o3['key'] = 'value'
-o3.set('key2', 'value2')
-
-const key = o3['key']
-console.log('key', key)
-const key1 = o3['key2']
-console.log('key1', key1)
-const key2 = o3.get('key2')
-console.log('key2', key2)
-const key21 = o3.get('key')
-console.log('key21', key21)
-
-
-*/
 //# sourceMappingURL=object.d.ts.map

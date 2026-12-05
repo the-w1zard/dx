@@ -11,6 +11,7 @@ import { ER2I } from './error';
 import { I2I } from './iterator';
 import { N2I } from './number';
 import { O2 as O2I } from './object';
+import { O3 as O3I } from './object_three';
 import { P2I } from './promise';
 import { REC2, RECC2 } from './reg_ex';
 import { SET2I } from './set';
@@ -73,6 +74,7 @@ if (typeof globalThis !== 'undefined') {
     globalThis.B2B = B2BI;
     globalThis.D2 = D2I;
     globalThis.R2 = R2I;
+    globalThis.O3 = O3I;
     globalThis.R2FN = R2II;
     globalThis.ER2 = ER2I;
     globalThis.I2 = I2I;

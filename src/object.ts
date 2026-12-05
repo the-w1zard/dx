@@ -2,7 +2,7 @@ export const rv = <T>(v: UF<T>): T => typeof v === "function" ? (v as () => T)()
 export const sameValue = (a: A, b: A): B =>    Object.is(a, b) || (a instanceof Date && b instanceof Date && +a === +b);
 
 export class O2<K extends PropertyKey = S, T = A> {
-    data: Record<K, T> = Object.create(null);
+    #reserved: Set<PropertyKey>;
 
     public f = this.forEachKV;//                                                    [FOR EACH]
 
@@ -17,12 +17,13 @@ export class O2<K extends PropertyKey = S, T = A> {
     #dependents?: Record<K, Set<K>>;
 
     constructor(entries?: I<readonly [K, T]>) {//                                   [CONSTRUCT]
+        this.#reserved = new Set(Reflect.ownKeys(this));
         if (!entries) return;
-        for (const [k, v] of entries) this.data[k] = v;
+        for (const [k, v] of entries) (this as A)[k] = v as A;
     }
 
-    #rawHas(k: K): B { return Object.prototype.hasOwnProperty.call(this.data, k); }
-    #rawGet(k: K): T | UD { return this.data[k]; }
+    #rawHas(k: K): B { return Object.hasOwn(this, k as PropertyKey);  }
+    #rawGet(k: K): T | UD { return (this as any)[k]; }
 
     #emit(e: M2Event<K, T>): V {
         if (this.#batching > 0) {
@@ -101,7 +102,7 @@ export class O2<K extends PropertyKey = S, T = A> {
     public has(k: K): B { 
         const d = this.#derived?.[k];
         if (d) { if (d.dirty || !d.has) this.#computeDerived(k, d); return true; }
-        return Object.hasOwn(this, k) ?? Object.prototype.hasOwnProperty.call(this.data, k)
+        return Object.hasOwn(this, k) ?? Object.hasOwn(this, k as PropertyKey); 
     }
     public delete(k: K): B { 
         this.#assertNotIterating("delete");
@@ -117,7 +118,7 @@ export class O2<K extends PropertyKey = S, T = A> {
         this.#assertNotIterating("clear");
 
         const entries = this.toArray();
-        this.data = Object.create(null);//              one object swap, no per-key delete
+        for (const key of Reflect.ownKeys(this)) if (!this.#reserved.has(key)) delete (this as A)[key]; 
 
         for (const [k, prev] of entries) {
             this.#invalidate(k);
@@ -133,7 +134,8 @@ export class O2<K extends PropertyKey = S, T = A> {
         return out;
     }
     public get size(): N {//                                                                 [SIZE]
-        return Reflect.ownKeys(this.data).length as N;
+        let size = 0; 
+        for (const key of Reflect.ownKeys(this)) if (!this.#reserved.has(key)) size++; return size; 
     }
     public [Symbol.iterator](): Generator<[K, T]> { return this.entries(); }
     public on(fn: Sub<K, T>): () => V {//                                                     [ON]
@@ -146,7 +148,6 @@ export class O2<K extends PropertyKey = S, T = A> {
     public batch(fn: () => V): this {//                                                       [BATCH]
         this.#batching++;
         this.#pending ??= Object.create(null);
-
         try {
             fn();
         } finally {
@@ -166,7 +167,6 @@ export class O2<K extends PropertyKey = S, T = A> {
             }
 
         }
-
         return this;
     }
     public s(k: K, v: UF<T>, ): this {//                                                      [SET]
@@ -176,7 +176,7 @@ export class O2<K extends PropertyKey = S, T = A> {
         const has = this.h(k);
         const prev = has ? this.g(k) : undefined;
 
-        this.data[k] = next;
+        (this as any)[k] = next;
 
         this.#invalidate(k);
         this.#emit({ op: "set", k, v: next, prev: prev as T, has });
@@ -198,7 +198,7 @@ export class O2<K extends PropertyKey = S, T = A> {
         this.#assertNotIterating("delete");
         if (!this.h(k)) return false;
         const prev = this.g(k) as T;
-        delete this.data[k];
+        delete (this as any)[k];
         this.#invalidate(k);
         this.#emit({ op: "del", k, prev, has: false });
         return true;
@@ -207,7 +207,8 @@ export class O2<K extends PropertyKey = S, T = A> {
         this.#assertNotIterating("clear");
 
         const entries = this.toArray();
-        this.data = Object.create(null);//              one object swap, no per-key delete
+        for (const key of Reflect.ownKeys(this)) if (!this.#reserved.has(key)) delete (this as A)[key]; 
+
 
         for (const [k, prev] of entries) {
             this.#invalidate(k);
@@ -290,7 +291,7 @@ export class O2<K extends PropertyKey = S, T = A> {
         this.#iterating++;
 
         try {
-            for (const k of Reflect.ownKeys(this.data) as K[]) yield [k, this.data[k]];
+            for (const k of Reflect.ownKeys(this) as K[]) yield [k, (this as any)[k]];
         } finally {
             this.#iterating--;
         }
@@ -299,7 +300,7 @@ export class O2<K extends PropertyKey = S, T = A> {
         this.#iterating++;
 
         try {
-            for (const k of Reflect.ownKeys(this.data) as K[]) yield k;
+            for (const k of Reflect.ownKeys(this) as K[]) yield k;
         } finally {
             this.#iterating--;
         }
@@ -308,7 +309,7 @@ export class O2<K extends PropertyKey = S, T = A> {
         this.#iterating++;
 
         try {
-            for (const k of Reflect.ownKeys(this.data) as K[]) yield this.data[k];
+            for (const k of Reflect.ownKeys(this) as K[]) yield (this as any)[k];
         } finally {
             this.#iterating--;
         }
@@ -491,11 +492,11 @@ export class O2<K extends PropertyKey = S, T = A> {
         for (const [k, v] of this) out[k as S] = v;
         return out;
     }
-    public toObjectFast(): OB<T> { return { ...(this.data as A) }; }//                            bulk native copy, skips the iterator entirely
+    public toObjectFast(): OB<T> { return { ...(this as A) }; }//                            bulk native copy, skips the iterator entirely
     public snapshot(): OB<T> { return this.toObjectFast(); }//                                     handy name for hook/selector use
     public toJSON(): OB<T> { return this.toObjectFast(); }//                                       JSON.stringify(store) just works
     public select<G>(fn: (data: Readonly<Record<K, T>>) => G): G {//                               [SELECT]
-        return fn(this.data);
+        return fn(this as any);
     }
     public patch(partial: Readonly<Partial<Record<K, T>>>): this {//                               [PATCH]
         return this.batch(() => {
@@ -525,7 +526,7 @@ export class O2<K extends PropertyKey = S, T = A> {
     }
     static fromObject<X extends OB<A>>(obj: X): O2<S, X[keyof X]> {//                              [FROMOBBJ]
         const out = new O2<S, X[keyof X]>();
-        out.data = { ...obj } as Record<S, X[keyof X]>;//            direct copy, no per-key emits
+        (out as any) = { ...obj } as Record<S, X[keyof X]>;//            direct copy, no per-key emits
         return out;
     }
     static fromEntries<K extends PropertyKey, T>(entries: I<readonly [K, T]>): O2<K, T> {//        [FROMENTIRES]
@@ -533,7 +534,7 @@ export class O2<K extends PropertyKey = S, T = A> {
     }
     static from<K extends PropertyKey, T>(source: O2<K, T> | Readonly<Record<K, T>>): O2<K, T> {// [FROM]
         const out = new O2<K, T>();
-        out.data = source instanceof O2 ? { ...source.data } : { ...source };
+        (out as any) = source instanceof O2 ? { ...source } : { ...source };
         return out;
     }
 }
@@ -566,3 +567,48 @@ console.log('key21', key21)
 
 
 */
+
+class O3<Z = A, X = U> {
+    #reserved: Set<PropertyKey>;
+    constructor(entries?: I<readonly [Z, X]>) {
+        this.#reserved = new Set(Reflect.ownKeys(this));
+        if (!entries) return;
+        for (const [k, v] of entries) (this as A)[k] = v as A;
+    }
+    get(key: Z) { 
+        return (this as A)[key]; 
+    }
+    set(key: Z, value: X) { 
+        (this as A)[key] = value;      
+    }
+    delete(key: Z) { 
+        return delete (this as A)[key]; 
+    }
+    has(key: Z) { 
+        return Object.hasOwn(this, key as PropertyKey); 
+    }
+    get size() { 
+        let size = 0; 
+        for (const key of Reflect.ownKeys(this)) if (!this.#reserved.has(key)) size++; return size; 
+    }
+    clear() { 
+        for (const key of Reflect.ownKeys(this)) if (!this.#reserved.has(key)) delete (this as A)[key]; 
+    }
+    *keys(): IterableIterator<Z> { 
+        yield* Reflect.ownKeys(this) as Z[];  
+    }
+    *values(): IterableIterator<X> { 
+        for (const key of Reflect.ownKeys(this)) yield (this as A)[key] as X; 
+    }
+    *entries(): IterableIterator<[Z, X]> { 
+        for (const key of Reflect.ownKeys(this)) yield [key as Z, (this as A)[key] as X]; 
+    }
+    forEach( callback: (value: X, key: Z, map: this) => void, thisArg?: unknown,  ) {
+        for (const key of Reflect.ownKeys(this))  callback.call(thisArg, (this as A)[key] as X, key as Z, this);
+    }
+    [Symbol.iterator]() { return this.entries(); }
+}
+
+
+
+

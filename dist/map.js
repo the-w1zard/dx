@@ -5,13 +5,14 @@ export class M2 {
     // public h = this.has;
     // public d = this.delete;
     // public c = this.clear
+    #reserved;
     f = this.forEach; //                                                     [FOR EACH]
     constructor(entries) {
-        if (entries == null)
+        this.#reserved = new Set(Reflect.ownKeys(this));
+        if (!entries)
             return;
-        for (const [key, value] of entries) {
-            this.set(key, value);
-        }
+        for (const [k, v] of entries)
+            this[k] = v;
     }
     #subs;
     #hist;
@@ -151,8 +152,10 @@ export class M2 {
     }
     c() {
         this.#assertNotIterating("clear");
-        const entries = [...this.entries()];
-        this.clear();
+        const entries = this.toArray();
+        for (const key of Reflect.ownKeys(this))
+            if (!this.#reserved.has(key))
+                delete this[key];
         for (const [k, prev] of entries) {
             this.#invalidate(k);
             this.#emit({ op: "del", k, prev, has: false });
@@ -467,8 +470,14 @@ export class M2 {
     }
     clear() {
         this.#assertNotIterating("clear");
-        for (const key of this.#keys())
-            delete this[key];
+        const entries = this.toArray();
+        for (const key of Reflect.ownKeys(this))
+            if (!this.#reserved.has(key))
+                delete this[key];
+        for (const [k, prev] of entries) {
+            this.#invalidate(k);
+            this.#emit({ op: "del", k, prev, has: false });
+        }
     }
     *entries() {
         this.#iterating++;

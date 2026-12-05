@@ -1,7 +1,7 @@
 export const rv = (v) => typeof v === "function" ? v() : v;
 export const sameValue = (a, b) => Object.is(a, b) || (a instanceof Date && b instanceof Date && +a === +b);
 export class O2 {
-    data = Object.create(null);
+    #reserved;
     f = this.forEachKV; //                                                    [FOR EACH]
     #subs;
     #hist;
@@ -13,13 +13,14 @@ export class O2 {
     #derived;
     #dependents;
     constructor(entries) {
+        this.#reserved = new Set(Reflect.ownKeys(this));
         if (!entries)
             return;
         for (const [k, v] of entries)
-            this.data[k] = v;
+            this[k] = v;
     }
-    #rawHas(k) { return Object.prototype.hasOwnProperty.call(this.data, k); }
-    #rawGet(k) { return this.data[k]; }
+    #rawHas(k) { return Object.hasOwn(this, k); }
+    #rawGet(k) { return this[k]; }
     #emit(e) {
         if (this.#batching > 0) {
             const pending = this.#pending[e.k];
@@ -103,7 +104,7 @@ export class O2 {
                 this.#computeDerived(k, d);
             return true;
         }
-        return Object.hasOwn(this, k) ?? Object.prototype.hasOwnProperty.call(this.data, k);
+        return Object.hasOwn(this, k) ?? Object.hasOwn(this, k);
     }
     delete(k) {
         this.#assertNotIterating("delete");
@@ -119,7 +120,9 @@ export class O2 {
     clear() {
         this.#assertNotIterating("clear");
         const entries = this.toArray();
-        this.data = Object.create(null); //              one object swap, no per-key delete
+        for (const key of Reflect.ownKeys(this))
+            if (!this.#reserved.has(key))
+                delete this[key];
         for (const [k, prev] of entries) {
             this.#invalidate(k);
             this.#emit({ op: "del", k, prev, has: false });
@@ -135,7 +138,11 @@ export class O2 {
         return out;
     }
     get size() {
-        return Reflect.ownKeys(this.data).length;
+        let size = 0;
+        for (const key of Reflect.ownKeys(this))
+            if (!this.#reserved.has(key))
+                size++;
+        return size;
     }
     [Symbol.iterator]() { return this.entries(); }
     on(fn) {
@@ -177,7 +184,7 @@ export class O2 {
         const next = rv(v);
         const has = this.h(k);
         const prev = has ? this.g(k) : undefined;
-        this.data[k] = next;
+        this[k] = next;
         this.#invalidate(k);
         this.#emit({ op: "set", k, v: next, prev: prev, has });
         return this;
@@ -196,7 +203,7 @@ export class O2 {
         if (!this.h(k))
             return false;
         const prev = this.g(k);
-        delete this.data[k];
+        delete this[k];
         this.#invalidate(k);
         this.#emit({ op: "del", k, prev, has: false });
         return true;
@@ -204,7 +211,9 @@ export class O2 {
     c() {
         this.#assertNotIterating("clear");
         const entries = this.toArray();
-        this.data = Object.create(null); //              one object swap, no per-key delete
+        for (const key of Reflect.ownKeys(this))
+            if (!this.#reserved.has(key))
+                delete this[key];
         for (const [k, prev] of entries) {
             this.#invalidate(k);
             this.#emit({ op: "del", k, prev, has: false });
@@ -288,8 +297,8 @@ export class O2 {
     *entries() {
         this.#iterating++;
         try {
-            for (const k of Reflect.ownKeys(this.data))
-                yield [k, this.data[k]];
+            for (const k of Reflect.ownKeys(this))
+                yield [k, this[k]];
         }
         finally {
             this.#iterating--;
@@ -298,7 +307,7 @@ export class O2 {
     *keys() {
         this.#iterating++;
         try {
-            for (const k of Reflect.ownKeys(this.data))
+            for (const k of Reflect.ownKeys(this))
                 yield k;
         }
         finally {
@@ -308,8 +317,8 @@ export class O2 {
     *values() {
         this.#iterating++;
         try {
-            for (const k of Reflect.ownKeys(this.data))
-                yield this.data[k];
+            for (const k of Reflect.ownKeys(this))
+                yield this[k];
         }
         finally {
             this.#iterating--;
@@ -507,11 +516,11 @@ export class O2 {
             out[k] = v;
         return out;
     }
-    toObjectFast() { return { ...this.data }; } //                            bulk native copy, skips the iterator entirely
+    toObjectFast() { return { ...this }; } //                            bulk native copy, skips the iterator entirely
     snapshot() { return this.toObjectFast(); } //                                     handy name for hook/selector use
     toJSON() { return this.toObjectFast(); } //                                       JSON.stringify(store) just works
     select(fn) {
-        return fn(this.data);
+        return fn(this);
     }
     patch(partial) {
         return this.batch(() => {
@@ -544,7 +553,7 @@ export class O2 {
     }
     static fromObject(obj) {
         const out = new O2();
-        out.data = { ...obj }; //            direct copy, no per-key emits
+        out = { ...obj }; //            direct copy, no per-key emits
         return out;
     }
     static fromEntries(entries) {
@@ -552,7 +561,7 @@ export class O2 {
     }
     static from(source) {
         const out = new O2();
-        out.data = source instanceof O2 ? { ...source.data } : { ...source };
+        out = source instanceof O2 ? { ...source } : { ...source };
         return out;
     }
 }
@@ -584,3 +593,53 @@ console.log('key21', key21)
 
 
 */
+class O3 {
+    #reserved;
+    constructor(entries) {
+        this.#reserved = new Set(Reflect.ownKeys(this));
+        if (!entries)
+            return;
+        for (const [k, v] of entries)
+            this[k] = v;
+    }
+    get(key) {
+        return this[key];
+    }
+    set(key, value) {
+        this[key] = value;
+    }
+    delete(key) {
+        return delete this[key];
+    }
+    has(key) {
+        return Object.hasOwn(this, key);
+    }
+    get size() {
+        let size = 0;
+        for (const key of Reflect.ownKeys(this))
+            if (!this.#reserved.has(key))
+                size++;
+        return size;
+    }
+    clear() {
+        for (const key of Reflect.ownKeys(this))
+            if (!this.#reserved.has(key))
+                delete this[key];
+    }
+    *keys() {
+        yield* Reflect.ownKeys(this);
+    }
+    *values() {
+        for (const key of Reflect.ownKeys(this))
+            yield this[key];
+    }
+    *entries() {
+        for (const key of Reflect.ownKeys(this))
+            yield [key, this[key]];
+    }
+    forEach(callback, thisArg) {
+        for (const key of Reflect.ownKeys(this))
+            callback.call(thisArg, this[key], key, this);
+    }
+    [Symbol.iterator]() { return this.entries(); }
+}

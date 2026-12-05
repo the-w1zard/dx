@@ -11,6 +11,7 @@ import { ER2I } from './error';
 import { I2I } from './iterator';
 import { N2I } from './number';
 import { O2 as O2I } from './object';
+import { O3 as O3I } from './object_three';
 import { P2I } from './promise';
 import { escapeRegex, REC2, RECC2 } from './reg_ex';
 import { SET2I } from './set';
@@ -81,6 +82,7 @@ declare global {
     var D2: typeof D2I;
     var A2: typeof A2I;
     var O2: typeof O2I;
+    var O3: typeof O3I;
     var WM2: typeof WM2I;
     var WS2: typeof WS2I;
     var P2: typeof P2I;
@@ -251,7 +253,7 @@ declare global {
     }
     interface M2D<K, V> extends M2DI<K, V> {
     }
-    interface M2R<K> extends M2RI {
+    interface M2R<K> extends M2RI<K> {
     }
     interface nested<K = A, V = A> {
         r: A;
@@ -1014,7 +1016,21 @@ declare global {
         fromEntries<K extends PropertyKey, T>(entries: I<readonly [K, T]>): O2<K, T>;
         from<K extends PropertyKey, T>(source: O2<K, T> | Readonly<Record<K, T>>): O2<K, T>;
     }
-    interface O2I extends O2 {
+    interface O3<Z = A, X = U> extends Iterable<[Z, X]> {
+        readonly size: number;
+        get(key: Z): X | undefined;
+        set(key: Z, value: X): void;
+        delete(key: Z): boolean;
+        has(key: Z): boolean;
+        clear(): void;
+        keys(): IterableIterator<Z>;
+        values(): IterableIterator<X>;
+        entries(): IterableIterator<[Z, X]>;
+        forEach(callback: (value: X, key: Z, map: this) => void, thisArg?: unknown): void;
+    }
+    interface O3I<Z = A, X = U> extends O3<Z, X> {
+    }
+    interface O2I<K extends PropertyKey = S, T = A> extends O2<K, T> {
     }
     type P2Status = "pending" | "fulfilled" | "rejected";
     interface P2<T = A> extends Promise<T> {

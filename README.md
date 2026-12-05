@@ -3220,6 +3220,51 @@ unsub();
 > Now there are several ways to get around this specific problem. You could create the value in both the hot and cold storage, when you clear grab cold storage and only delete what appears on both, thus saving the defined properties. Or you could manually keep track of the defined properties so as to not delete them. The way I will probably be approaching this with is, before any functionality runs in the class itself, create mimic of it first... then when you go to clear, you simply overwrite the entire instance with the mimic... giving you what it was before anything happened.
 >
 > I am taking the same stance here as I do with the rest of my platform... destroying all guard rails and instead of treating my users like fucking toddlers, which the rest of the industry loves doing, I instead treat my users as adults. You are an experienced dev, you know things will break in the process sometimes. The great thing about that is exactly that, you are a dev. And if something goes wrong... great, that is actually what we want to know, where the real boundaries lie, so in our next attempt we know exactly where to walk... and where not to.
+>
+> [UPDATE] Why couldn't we take this step even further, and it was actually this step where we improved the original guard rail as well. O3, is a very very stripped down version of O2. Thus giving us an even more performant variant of it. Where it does not need to use any outside machinery in order to operate while not having to fear of any repurcussions of the typical clearing method. Upon creation, it places a set of keys so that whenever we go to clear the 'cache', it leaves the original class fully intact while removing anything that we have stored on the instance. While this will not be for everyone, I will only be placing the class for you to know of its api below. You will notice that I did the same for O3 and I had done for O2, where the entire map api surface area can be found making it a drop in replacement for map where ever you use them, without having to modify a single call site. While simply doing the swap you will infact see a massive performance increase, if you wish to take that increase even further you will have use brackets instead of the api surface, which in effect removes an entire layer of translation. O2 and M2, also received the same update and work the same way.  
+>
+> ```tsx
+> export class O3<Z = A, X = U> implements O3I<Z, X> {
+>     #reserved: Set<PropertyKey>;
+>     constructor(entries?: I<readonly [Z, X]>) {
+>         this.#reserved = new Set(Reflect.ownKeys(this));
+>         if (!entries) return;
+>         for (const [k, v] of entries) (this as A)[k] = v as A;
+>     }
+>     get(key: Z) { 
+>         return (this as A)[key]; 
+>     }
+>     set(key: Z, value: X) { 
+>         (this as A)[key] = value;      
+>     }
+>     delete(key: Z) { 
+>         return delete (this as A)[key]; 
+>     }
+>     has(key: Z) { 
+>         return Object.hasOwn(this, key as PropertyKey); 
+>     }
+>     get size() { 
+>         let size = 0; 
+>         for (const key of Reflect.ownKeys(this)) if (!this.#reserved.has(key)) size++; return size; 
+>     }
+>     clear() { 
+>         for (const key of Reflect.ownKeys(this)) if (!this.#reserved.has(key)) delete (this as A)[key]; 
+>     }
+>     *keys(): IterableIterator<Z> { 
+>         yield* Reflect.ownKeys(this) as Z[];  
+>     }
+>     *values(): IterableIterator<X> { 
+>         for (const key of Reflect.ownKeys(this)) yield (this as A)[key] as X; 
+>     }
+>     *entries(): IterableIterator<[Z, X]> { 
+>         for (const key of Reflect.ownKeys(this)) yield [key as Z, (this as A)[key] as X]; 
+>     }
+>     forEach( callback: (value: X, key: Z, map: this) => void, thisArg?: unknown,  ) {
+>         for (const key of Reflect.ownKeys(this))  callback.call(thisArg, (this as A)[key] as X, key as Z, this);
+>     }
+>     [Symbol.iterator]() { return this.entries(); }
+> }
+> ```
 
 
 

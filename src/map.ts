@@ -7,13 +7,12 @@ export class M2<H = A, T = A> implements M2I<H, T> {
 	// public h = this.has;
 	// public d = this.delete;
 	// public c = this.clear
+    #reserved: Set<PropertyKey>;
 	public f = this.forEach;//                                                     [FOR EACH]
 	public constructor(entries?: Iterable<readonly [H, T]> | null) {
-		if (entries == null) return;
-	
-		for (const [key, value] of entries) {
-			this.set(key, value);
-		}
+		this.#reserved = new Set(Reflect.ownKeys(this));
+        if (!entries) return;
+        for (const [k, v] of entries) (this as A)[k] = v as A;
 	}
 	#subs?: Set<Sub<H, T>>;
 	#hist?: AR<M2Event<H, T>>;
@@ -153,15 +152,18 @@ export class M2<H = A, T = A> implements M2I<H, T> {
 		this.#emit({op: "del", k, prev, has: false,});
 		return out;
 	}
-	public c(): V {//                                                                 [CLEAR]
-		this.#assertNotIterating("clear");
-		const entries = [...this.entries()];
-		this.clear();
-		for (const [k, prev] of entries) {
-			this.#invalidate(k);
-			this.#emit({ op: "del", k, prev, has: false });
-		}
-	}
+    public c(): V {//                                                                         [CLEAR]
+        this.#assertNotIterating("clear");
+
+        const entries = this.toArray();
+        for (const key of Reflect.ownKeys(this)) if (!this.#reserved.has(key)) delete (this as A)[key]; 
+
+
+        for (const [k, prev] of entries) {
+            this.#invalidate(k);
+            this.#emit({ op: "del", k, prev, has: false });
+        }
+    }
 	public dv(k: H, deps: AR<H>, fn: (...vals: AR<T>) => T): this {//              [DERRIVED]
 		(this.#derived ??= new M2<H, Derived<H, T>>()).set(k, {deps, fn, dirty: true, has: false,    });
 		for (const dep of deps) {
@@ -418,10 +420,17 @@ export class M2<H = A, T = A> implements M2I<H, T> {
 			}
 		} finally { this.#iterating--; }
 	}
-	public clear(): V {
-		this.#assertNotIterating("clear");
-		for (const key of this.#keys()) delete (this as A)[key];
-	}
+    public clear(): V { 
+        this.#assertNotIterating("clear");
+
+        const entries = this.toArray();
+        for (const key of Reflect.ownKeys(this)) if (!this.#reserved.has(key)) delete (this as A)[key]; 
+
+        for (const [k, prev] of entries) {
+            this.#invalidate(k);
+            this.#emit({ op: "del", k, prev, has: false });
+        }
+    }
 	public *entries(): MapIterator<[H, T]> {
 		this.#iterating++;
 		try { for (const k of this.#keys()) yield [k as H, (this as A)[k] as T]; }
