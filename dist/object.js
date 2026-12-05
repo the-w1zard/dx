@@ -297,8 +297,10 @@ export class O2 {
     *entries() {
         this.#iterating++;
         try {
-            for (const k of Reflect.ownKeys(this))
-                yield [k, this[k]];
+            for (const k of Reflect.ownKeys(this)) {
+                if (!this.#reserved.has(k))
+                    yield [k, this[k]];
+            }
         }
         finally {
             this.#iterating--;
@@ -307,8 +309,10 @@ export class O2 {
     *keys() {
         this.#iterating++;
         try {
-            for (const k of Reflect.ownKeys(this))
-                yield k;
+            for (const k of Reflect.ownKeys(this)) {
+                if (!this.#reserved.has(k))
+                    yield k;
+            }
         }
         finally {
             this.#iterating--;
@@ -317,8 +321,10 @@ export class O2 {
     *values() {
         this.#iterating++;
         try {
-            for (const k of Reflect.ownKeys(this))
-                yield this[k];
+            for (const k of Reflect.ownKeys(this)) {
+                if (!this.#reserved.has(k))
+                    yield this[k];
+            }
         }
         finally {
             this.#iterating--;
@@ -538,7 +544,11 @@ export class O2 {
         return out;
     }
     clone() {
-        return new O2(this);
+        const out = new O2();
+        for (const [k, v] of this.entries()) {
+            out.s(k, v);
+        }
+        return out;
     }
     equals(other) {
         if (other === this)
@@ -552,8 +562,8 @@ export class O2 {
         return true;
     }
     static fromObject(obj) {
-        const out = new O2();
-        out = { ...obj }; //            direct copy, no per-key emits
+        let out = new O2();
+        out = { ...obj };
         return out;
     }
     static fromEntries(entries) {
@@ -561,7 +571,7 @@ export class O2 {
     }
     static from(source) {
         const out = new O2();
-        out = source instanceof O2 ? { ...source } : { ...source };
+        Object.assign(out, source);
         return out;
     }
 }

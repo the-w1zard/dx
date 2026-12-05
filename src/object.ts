@@ -287,29 +287,35 @@ export class O2<K extends PropertyKey = S, T = A> {
 
         return { add, del, chg };
     }
-    public *entries(): Generator<[K, T]> {//                                                    [*ENTRIES]
+    public *entries(): Generator<[K, T]> {
         this.#iterating++;
-
+    
         try {
-            for (const k of Reflect.ownKeys(this) as K[]) yield [k, (this as any)[k]];
+            for (const k of Reflect.ownKeys(this) as K[]) {
+                if (!this.#reserved.has(k)) yield [k, (this as any)[k]];
+            }
         } finally {
             this.#iterating--;
         }
     }
-    public *keys(): Generator<K> {//                                                             [*KEYS]
+    public *keys(): Generator<K> {
         this.#iterating++;
-
+    
         try {
-            for (const k of Reflect.ownKeys(this) as K[]) yield k;
+            for (const k of Reflect.ownKeys(this) as K[]) {
+                if (!this.#reserved.has(k)) yield k;
+            }
         } finally {
             this.#iterating--;
         }
     }
-    public *values(): Generator<T> {//                                                           [*VALUES]
+    public *values(): Generator<T> {
         this.#iterating++;
-
+    
         try {
-            for (const k of Reflect.ownKeys(this) as K[]) yield (this as any)[k];
+            for (const k of Reflect.ownKeys(this) as K[]) {
+                if (!this.#reserved.has(k)) yield (this as any)[k];
+            }
         } finally {
             this.#iterating--;
         }
@@ -503,16 +509,22 @@ export class O2<K extends PropertyKey = S, T = A> {
             for (const k of Reflect.ownKeys(partial) as K[]) this.s(k, (partial as A)[k] as T);
         });
     }
-    public toValues(): A2I<T> { return A2.from(this.values()); }//                                 [TOVALUES]
-    public toKeys(): A2I<K> { return A2.from(this.keys()); }//                                     [TOKEYS]
-    public toArray(): A2I<[K, T]> { return A2.from(this.entries()); }//                            [TOARRAY]
+    public toValues(): A2<T> { return A2.from(this.values()); }//                                 [TOVALUES]
+    public toKeys(): A2<K> { return A2.from(this.keys()); }//                                     [TOKEYS]
+    public toArray(): A2<[K, T]> { return A2.from(this.entries()); }//                            [TOARRAY]
     public group<G extends PropertyKey>(fn: (v: T, k: K) => G): O2<G, A2<T>> {//                   [GROUP]
         const out = new O2<G, A2<T>>();
         for (const [k, v] of this) out.getOrM(fn(v, k), () => new A2<T>()).push(v);
         return out;
     }
-    public clone(): this {//                                                                       [CLONE]
-        return new O2<K, T>(this) as this;
+    public clone(): O2<K, T> {
+        const out = new O2<K, T>();
+    
+        for (const [k, v] of this.entries()) {
+            out.s(k, v);
+        }
+    
+        return out;
     }
     public equals(other: O2<K, T>): B {//                                                          [EQUALS]
         if (other === this) return true;
@@ -524,21 +536,20 @@ export class O2<K extends PropertyKey = S, T = A> {
 
         return true;
     }
-    static fromObject<X extends OB<A>>(obj: X): O2<S, X[keyof X]> {//                              [FROMOBBJ]
-        const out = new O2<S, X[keyof X]>();
-        (out as any) = { ...obj } as Record<S, X[keyof X]>;//            direct copy, no per-key emits
+    static fromObject<X extends OB<A>>(obj: X): O2<S, X[keyof X]> {
+        let out = new O2<S, X[keyof X]>();
+        (out as any) = { ...obj };
         return out;
     }
     static fromEntries<K extends PropertyKey, T>(entries: I<readonly [K, T]>): O2<K, T> {//        [FROMENTIRES]
         return new O2(entries);
     }
-    static from<K extends PropertyKey, T>(source: O2<K, T> | Readonly<Record<K, T>>): O2<K, T> {// [FROM]
+    static from<K extends PropertyKey, T>(source: O2<K, T> | Readonly<Record<K, T>>): O2<K, T> {
         const out = new O2<K, T>();
-        (out as any) = source instanceof O2 ? { ...source } : { ...source };
+        Object.assign(out, source);
         return out;
     }
 }
-
 /**
  * 
 class O3<Z = A, X = U> {

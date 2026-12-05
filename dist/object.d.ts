@@ -72,11 +72,11 @@ export declare class O2<K extends PropertyKey = S, T = A> {
     toJSON(): OB<T>;
     select<G>(fn: (data: Readonly<Record<K, T>>) => G): G;
     patch(partial: Readonly<Partial<Record<K, T>>>): this;
-    toValues(): A2I<T>;
-    toKeys(): A2I<K>;
-    toArray(): A2I<[K, T]>;
+    toValues(): A2<T>;
+    toKeys(): A2<K>;
+    toArray(): A2<[K, T]>;
     group<G extends PropertyKey>(fn: (v: T, k: K) => G): O2<G, A2<T>>;
-    clone(): this;
+    clone(): O2<K, T>;
     equals(other: O2<K, T>): B;
     static fromObject<X extends OB<A>>(obj: X): O2<S, X[keyof X]>;
     static fromEntries<K extends PropertyKey, T>(entries: I<readonly [K, T]>): O2<K, T>;
