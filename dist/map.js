@@ -83,6 +83,9 @@ export class M2 {
             throw new Error(`M2I.${op}() during iteration. Use filterKV(), collect keys first, or disable $strict().`);
         }
     }
+    #keys() {
+        return Object.keys(this).filter((k) => k !== "f");
+    }
     [Symbol.iterator]() { return this.entries(); }
     get(k) { return this[k]; }
     set(k, v) {
@@ -91,24 +94,6 @@ export class M2 {
     }
     delete(k) { return delete this[k]; }
     has(k) { return Object.hasOwn(this, k); }
-    #size = 0;
-    forEach(callbackfn, thisArg) {
-        for (const key of Object.keys(this)) {
-            if (key === "f" || key === "#size")
-                continue;
-            callbackfn.call(thisArg, this[key], key, this);
-        }
-    }
-    clear() {
-        this.#assertNotIterating("clear");
-        for (const key of Object.keys(this)) {
-            if (key === "f" || key === "#size")
-                continue;
-            delete this[key];
-        }
-        this.#size = 0;
-    }
-    get getSize() { return this.#size; }
     on(fn) {
         (this.#subs ??= new Set()).add(fn);
         return () => this.off(fn);
@@ -246,36 +231,6 @@ export class M2 {
                 del.push(k);
         }
         return { add, del, chg };
-    }
-    *entries() {
-        this.#iterating++;
-        try {
-            for (const entry of this.entries())
-                yield entry;
-        }
-        finally {
-            this.#iterating--;
-        }
-    }
-    *keys() {
-        this.#iterating++;
-        try {
-            for (const k of this.keys())
-                yield k;
-        }
-        finally {
-            this.#iterating--;
-        }
-    }
-    *values() {
-        this.#iterating++;
-        try {
-            for (const v of this.values())
-                yield v;
-        }
-        finally {
-            this.#iterating--;
-        }
     }
     swap(value, key) {
         const next = rv(value);
@@ -496,6 +451,81 @@ export class M2 {
     }
     static from(map) {
         return new M2(map);
+    }
+    get size() { return this.#keys().length; }
+    get getSize() { return this.size; }
+    forEach(callbackfn, thisArg) {
+        this.#iterating++;
+        try {
+            for (const key of this.#keys()) {
+                callbackfn.call(thisArg, this[key], key, this);
+            }
+        }
+        finally {
+            this.#iterating--;
+        }
+    }
+    clear() {
+        this.#assertNotIterating("clear");
+        for (const key of this.#keys())
+            delete this[key];
+    }
+    *entries() {
+        this.#iterating++;
+        try {
+            for (const k of this.#keys())
+                yield [k, this[k]];
+        }
+        finally {
+            this.#iterating--;
+        }
+    }
+    *keys() {
+        this.#iterating++;
+        try {
+            for (const k of this.#keys())
+                yield k;
+        }
+        finally {
+            this.#iterating--;
+        }
+    }
+    *values() {
+        this.#iterating++;
+        try {
+            for (const k of this.#keys())
+                yield this[k];
+        }
+        finally {
+            this.#iterating--;
+        }
+    }
+    get [Symbol.toStringTag]() { return "M2"; }
+    getOrInsert(key, defaultValue) {
+        if (this.has(key))
+            return this.get(key);
+        this.set(key, defaultValue);
+        return defaultValue;
+    }
+    getOrInsertComputed(key, callback) {
+        if (this.has(key))
+            return this.get(key);
+        const value = callback(key);
+        this.set(key, value);
+        return value;
+    }
+    static get [Symbol.species]() { return M2; }
+    static groupBy(items, callback) {
+        const out = new M2();
+        let i = 0;
+        for (const item of items) {
+            const key = callback(item, i++);
+            if (out.has(key))
+                out.get(key).push(item);
+            else
+                out.set(key, [item]);
+        }
+        return out;
     }
 }
 /*  ====================================================================================================

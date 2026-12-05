@@ -89,6 +89,9 @@ export class M2<H = A, T = A> implements M2I<H, T> {
 			throw new Error(`M2I.${op}() during iteration. Use filterKV(), collect keys first, or disable $strict().`);
 		}
 	}
+	#keys(): string[] {
+		return Object.keys(this).filter((k) => k !== "f");
+	}
 	public [Symbol.iterator](): MapIterator<[H, T]> {return this.entries();	}
 	public get(k: H): T | UD { return (this as A)[k] as T | UD; }
     public set(k: H, v: T): this {
@@ -97,24 +100,6 @@ export class M2<H = A, T = A> implements M2I<H, T> {
     }
     public delete(k: H): B { return delete (this as A)[k]; }
     public has(k: H): B { return Object.hasOwn(this, k as A);  }
-	#size: N = 0;
-	public forEach(callbackfn: (value: T, key: H, map: M2<H, T>) => V, thisArg?: A	): V {
-		for (const key of Object.keys(this)) {
-			if (key === "f" || key === "#size") continue;
-			callbackfn.call(thisArg, (this as A)[key], key as H, (this as A));
-		}
-	}
-	public clear(): V {
-		this.#assertNotIterating("clear");
-	
-		for (const key of Object.keys(this)) {
-			if (key === "f" || key === "#size") continue;
-			delete (this as A)[key];
-		}
-	
-		this.#size = 0;
-	}
-	public get getSize(): N { return this.#size;}
 	public on(fn: Sub<H, T>): () => V {//                                                [ON]
 		(this.#subs ??= new Set()).add(fn);
 		return () => this.off(fn);
@@ -244,21 +229,6 @@ export class M2<H = A, T = A> implements M2I<H, T> {
 		}
 		for (const k of other.keys()) { if (!this.has(k)) del.push(k);		}
 		return { add, del, chg };
-	}
-	public *entries(): MapIterator<[H, T]> {//                                     [*ENTRIES]
-		this.#iterating++;
-		try { for (const entry of this.entries()) yield entry; } 
-		finally { this.#iterating--; }
-	}
-	public *keys(): MapIterator<H> {//                                                [*KEYS]
-		this.#iterating++;
-		try { for (const k of this.keys()) yield k; } 
-		finally { this.#iterating--; }
-	}
-	public *values(): MapIterator<T> {//                                            [*VALUES]
-		this.#iterating++;
-		try { for (const v of this.values()) yield v; } 
-		finally { this.#iterating--; }
 	}
 	public swap(value: UF<T>, key: H): T | UD {//                                      [SWAP]
 		const next = rv(value);
@@ -437,6 +407,58 @@ export class M2<H = A, T = A> implements M2I<H, T> {
 	}
 	static from<H, T>(map: RM<H, T>): M2<H, T> {//                                    [FROM]
 		return new M2(map);
+	}
+	public get size(): N { return this.#keys().length; }
+	public get getSize(): N { return this.size; }
+	public forEach(callbackfn: (value: T, key: H, map: M2<H, T>) => V, thisArg?: A): V {
+		this.#iterating++;
+		try {
+			for (const key of this.#keys()) {
+				callbackfn.call(thisArg, (this as A)[key], key as H, this);
+			}
+		} finally { this.#iterating--; }
+	}
+	public clear(): V {
+		this.#assertNotIterating("clear");
+		for (const key of this.#keys()) delete (this as A)[key];
+	}
+	public *entries(): MapIterator<[H, T]> {
+		this.#iterating++;
+		try { for (const k of this.#keys()) yield [k as H, (this as A)[k] as T]; }
+		finally { this.#iterating--; }
+	}
+	public *keys(): MapIterator<H> {
+		this.#iterating++;
+		try { for (const k of this.#keys()) yield k as H; }
+		finally { this.#iterating--; }
+	}
+	public *values(): MapIterator<T> {
+		this.#iterating++;
+		try { for (const k of this.#keys()) yield (this as A)[k] as T; }
+		finally { this.#iterating--; }
+	}
+	public get [Symbol.toStringTag](): S { return "M2"; }
+	public getOrInsert(key: H, defaultValue: T): T {
+		if (this.has(key)) return this.get(key) as T;
+		this.set(key, defaultValue);
+		return defaultValue;
+	}
+	public getOrInsertComputed(key: H, callback: (key: H) => T): T {
+		if (this.has(key)) return this.get(key) as T;
+		const value = callback(key);
+		this.set(key, value);
+		return value;
+	}
+	static get [Symbol.species]() { return M2; }
+	static groupBy<K, X>(items: Iterable<X>, callback: (item: X, index: number) => K): M2<K, X[]> {
+		const out = new M2<K, X[]>();
+		let i = 0;
+		for (const item of items) {
+			const key = callback(item, i++);
+			if (out.has(key)) out.get(key)!.push(item);
+			else out.set(key, [item]);
+		}
+		return out;
 	}
 }
 

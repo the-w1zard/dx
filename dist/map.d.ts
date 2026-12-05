@@ -9,9 +9,6 @@ export declare class M2<H = A, T = A> implements M2I<H, T> {
     set(k: H, v: T): this;
     delete(k: H): B;
     has(k: H): B;
-    forEach(callbackfn: (value: T, key: H, map: M2<H, T>) => V, thisArg?: A): V;
-    clear(): V;
-    get getSize(): N;
     on(fn: Sub<H, T>): () => V;
     off(fn: Sub<H, T>): V;
     batch(fn: () => V): this;
@@ -32,9 +29,6 @@ export declare class M2<H = A, T = A> implements M2I<H, T> {
         del: AR<H>;
         chg: AR<[H, T, T]>;
     };
-    entries(): MapIterator<[H, T]>;
-    keys(): MapIterator<H>;
-    values(): MapIterator<T>;
     swap(value: UF<T>, key: H): T | UD;
     take(k: H): T | UD;
     peek(k: H): T | false;
@@ -74,5 +68,17 @@ export declare class M2<H = A, T = A> implements M2I<H, T> {
     static fromObject<X extends Record<S, A>>(obj: X): M2<S, X[keyof X]>;
     static fromEntries<H, T>(entries: I<readonly [H, T]>): M2<H, T>;
     static from<H, T>(map: RM<H, T>): M2<H, T>;
+    get size(): N;
+    get getSize(): N;
+    forEach(callbackfn: (value: T, key: H, map: M2<H, T>) => V, thisArg?: A): V;
+    clear(): V;
+    entries(): MapIterator<[H, T]>;
+    keys(): MapIterator<H>;
+    values(): MapIterator<T>;
+    get [Symbol.toStringTag](): S;
+    getOrInsert(key: H, defaultValue: T): T;
+    getOrInsertComputed(key: H, callback: (key: H) => T): T;
+    static get [Symbol.species](): typeof M2;
+    static groupBy<K, X>(items: Iterable<X>, callback: (item: X, index: number) => K): M2<K, X[]>;
 }
 //# sourceMappingURL=map.d.ts.map

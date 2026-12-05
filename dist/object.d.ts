@@ -83,7 +83,9 @@ export declare class O2<K extends PropertyKey = S, T = A> {
     static fromEntries<K extends PropertyKey, T>(entries: I<readonly [K, T]>): O2<K, T>;
     static from<K extends PropertyKey, T>(source: O2<K, T> | Readonly<Record<K, T>>): O2<K, T>;
 }
-/**class O3<Z = A, X = U> {
+/**
+ *
+class O3<Z = A, X = U> {
  constructor(entries?: I<readonly [Z, X]>) {
      if (!entries) return;
      for (const [k, v] of entries) (this as A)[k] = v as A;
@@ -105,5 +107,8 @@ console.log('key1', key1)
 const key2 = o3.get('key2')
 console.log('key2', key2)
 const key21 = o3.get('key')
-console.log('key21', key21) */
+console.log('key21', key21)
+
+
+*/
 //# sourceMappingURL=object.d.ts.map

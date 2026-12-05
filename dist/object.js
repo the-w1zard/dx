@@ -556,7 +556,9 @@ export class O2 {
         return out;
     }
 }
-/**class O3<Z = A, X = U> {
+/**
+ *
+class O3<Z = A, X = U> {
  constructor(entries?: I<readonly [Z, X]>) {
      if (!entries) return;
      for (const [k, v] of entries) (this as A)[k] = v as A;
@@ -578,4 +580,7 @@ console.log('key1', key1)
 const key2 = o3.get('key2')
 console.log('key2', key2)
 const key21 = o3.get('key')
-console.log('key21', key21) */
+console.log('key21', key21)
+
+
+*/

@@ -162,9 +162,18 @@ declare global {
         set(key: H, value: T): this;
         delete(key: H): boolean;
         has(key: H): boolean;
-        forEach(callbackfn: (value: T, key: H, map: M2<H, T>) => void, thisArg?: any): void;
         clear(): void;
+        forEach(callbackfn: (value: T, key: H, map: M2<H, T>) => void, thisArg?: any): void;
+        readonly size: number;
         readonly getSize: number;
+        readonly [Symbol.toStringTag]: string;
+        [Symbol.iterator](): MapIterator<[H, T]>;
+        entries(): MapIterator<[H, T]>;
+        keys(): MapIterator<H>;
+        values(): MapIterator<T>;
+        getOrInsert(key: H, defaultValue: T): T;
+        getOrInsertComputed(key: H, callback: (key: H) => T): T;
+        f(callbackfn: (value: T, key: H, map: M2<H, T>) => void, thisArg?: any): void;
         on(fn: Sub<H, T>): () => V;
         off(fn: Sub<H, T>): V;
         batch(fn: () => void): this;
@@ -180,7 +189,7 @@ declare global {
         $strict(): this;
         $history(): AR<M2Event<H, T>>;
         $why(k: H): M2Event<H, T> | UD;
-        $diff(other: M2I<H, T>): {
+        $diff(other: M2<H, T>): {
             add: AR<[H, T]>;
             del: AR<H>;
             chg: AR<[H, T, T]>;
@@ -212,8 +221,8 @@ declare global {
         unique<G>(fn?: (v: T, k: H) => G): M2<G, T>;
         pick(keys: Iterable<H>): M2<H, T>;
         omit(keys: Iterable<H>): M2<H, T>;
-        merge(other: Iterable<readonly [H, UF<T>]>): this;
-        clearAndSet(entries: Iterable<readonly [H, UF<T>]>): this;
+        merge(other: Iterable<readonly [H, T]>): this;
+        clearAndSet(entries: Iterable<readonly [H, T]>): this;
         toArray(): A2I<[H, T]>;
         toKeys(): A2I<H>;
         toValues(): A2I<T>;

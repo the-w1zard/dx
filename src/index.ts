@@ -281,42 +281,57 @@ declare global {
 			has: B;
 		}
 		interface M2<H = A, T = A> {
-			//                                                                          [SET/GET/HAS/DELETE]
-			// ══════════════════════════════════════════════════════════════════════════════════════════════════════
-			//g: typeof Map.prototype.get;
-			//h: typeof Map.prototype.has;
-			//d: typeof Map.prototype.delete;
+			// ---- Map surface ----
 			get(key: H): T | undefined;
 			set(key: H, value: T): this;
 			delete(key: H): boolean;
 			has(key: H): boolean;
+			clear(): void;
 			forEach(
 				callbackfn: (value: T, key: H, map: M2<H, T>) => void,
 				thisArg?: any
 			): void;
-			clear(): void
+			readonly size: number;
 			readonly getSize: number;
-
+			readonly [Symbol.toStringTag]: string;
+			[Symbol.iterator](): MapIterator<[H, T]>;
+			entries(): MapIterator<[H, T]>;
+			keys(): MapIterator<H>;
+			values(): MapIterator<T>;
+			getOrInsert(key: H, defaultValue: T): T;
+			getOrInsertComputed(key: H, callback: (key: H) => T): T;
+		
+			// ---- aliases ----
+			f(
+				callbackfn: (value: T, key: H, map: M2<H, T>) => void,
+				thisArg?: any
+			): void;
+		
+			// ---- events, batching, derived ----
 			on(fn: Sub<H, T>): () => V;
 			off(fn: Sub<H, T>): V;
 			batch(fn: () => void): this;
 			s(v: UF<T>, k: H): this;
-			mutate(k: H, fn: (old: T, has: true) => T): T | UD
+			mutate(k: H, fn: (old: T, has: true) => T): T | UD;
 			d(k: H): B;
-			c(): V
+			c(): V;
 			dv(k: H, deps: AR<H>, fn: (...vals: AR<T>) => T): this;
 			dirty(...keys: AR<H>): this;
 			g(k: H): T | UD;
 			h(k: H): B;
+		
+			// ---- debug ----
 			$debug(limit?: N): this;
 			$strict(): this;
 			$history(): AR<M2Event<H, T>>;
 			$why(k: H): M2Event<H, T> | UD;
-			$diff(other: M2I<H, T>): {
+			$diff(other: M2<H, T>): {
 				add: AR<[H, T]>;
 				del: AR<H>;
 				chg: AR<[H, T, T]>;
 			};
+		
+			// ---- helpers ----
 			swap(v: UF<T>, k: H): T | UD;
 			take(key: H): T | UD;
 			peek(key: H): T | false;
@@ -344,13 +359,13 @@ declare global {
 			unique<G>(fn?: (v: T, k: H) => G): M2<G, T>;
 			pick(keys: Iterable<H>): M2<H, T>;
 			omit(keys: Iterable<H>): M2<H, T>;
-			merge(other: Iterable<readonly [H, UF<T>]>): this;
-			clearAndSet(entries: Iterable<readonly [H, UF<T>]>): this;
+			merge(other: Iterable<readonly [H, T]>): this;
+			clearAndSet(entries: Iterable<readonly [H, T]>): this;
 			toArray(): A2I<[H, T]>;
-			toKeys(): A2I<H>; 
-			toValues(): A2I<T>
+			toKeys(): A2I<H>;
+			toValues(): A2I<T>;
 			toObject(): OB<T>;
-			group<G>(fn: (v: T, k: H) => G):  M2<G, A2<T>>;
+			group<G>(fn: (v: T, k: H) => G): M2<G, A2<T>>;
 			clone(): this;
 			equals(other: M2<H, T>): B;
 		}
