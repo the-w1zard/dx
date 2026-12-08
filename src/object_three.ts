@@ -1,12 +1,5 @@
 export class O3<Z = A, X = U> implements O3I<Z, X> {
-    #reserved: Set<PropertyKey>;
-   /** constructor(entries?: I<readonly [Z, X]>) {
-    this.#reserved = new Set(Reflect.ownKeys(this));
-    if (!entries) return;
-    for (const [k, v] of entries) (this as A)[k] = v as A;
-} */
     constructor(entries?: I<readonly [Z, X]> | Record<PropertyKey, X>) {
-        this.#reserved = new Set(Reflect.ownKeys(this));
         if (!entries) return;
         if (Symbol.iterator in Object(entries)) { for (const [k, v] of entries as I<readonly [Z, X]>) {  (this as A)[k] = v as A; } } 
         else { for (const k of Reflect.ownKeys(entries)) { (this as A)[k] = (entries as A)[k]}}
@@ -23,12 +16,8 @@ export class O3<Z = A, X = U> implements O3I<Z, X> {
     has(key: Z) { 
         return Object.hasOwn(this, key as PropertyKey); 
     }
-    get size() { 
-        let size = 0; 
-        for (const key of Reflect.ownKeys(this)) if (!this.#reserved.has(key)) size++; return size; 
-    }
-    clear() { 
-        for (const key of Reflect.ownKeys(this)) if (!this.#reserved.has(key)) delete (this as A)[key]; 
+    clear() {
+        for (const key of Reflect.ownKeys(this)) delete (this as A)[key];
     }
     *keys(): IterableIterator<Z> { 
         yield* Reflect.ownKeys(this) as Z[];  
@@ -44,3 +33,10 @@ export class O3<Z = A, X = U> implements O3I<Z, X> {
     }
     [Symbol.iterator]() { return this.entries(); }
 }
+
+
+/** constructor(entries?: I<readonly [Z, X]>) {
+ this.#reserved = new Set(Reflect.ownKeys(this));
+ if (!entries) return;
+ for (const [k, v] of entries) (this as A)[k] = v as A;
+} */

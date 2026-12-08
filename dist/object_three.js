@@ -1,12 +1,5 @@
 export class O3 {
-    #reserved;
-    /** constructor(entries?: I<readonly [Z, X]>) {
-     this.#reserved = new Set(Reflect.ownKeys(this));
-     if (!entries) return;
-     for (const [k, v] of entries) (this as A)[k] = v as A;
- } */
     constructor(entries) {
-        this.#reserved = new Set(Reflect.ownKeys(this));
         if (!entries)
             return;
         if (Symbol.iterator in Object(entries)) {
@@ -32,17 +25,9 @@ export class O3 {
     has(key) {
         return Object.hasOwn(this, key);
     }
-    get size() {
-        let size = 0;
-        for (const key of Reflect.ownKeys(this))
-            if (!this.#reserved.has(key))
-                size++;
-        return size;
-    }
     clear() {
         for (const key of Reflect.ownKeys(this))
-            if (!this.#reserved.has(key))
-                delete this[key];
+            delete this[key];
     }
     *keys() {
         yield* Reflect.ownKeys(this);
@@ -61,3 +46,8 @@ export class O3 {
     }
     [Symbol.iterator]() { return this.entries(); }
 }
+/** constructor(entries?: I<readonly [Z, X]>) {
+ this.#reserved = new Set(Reflect.ownKeys(this));
+ if (!entries) return;
+ for (const [k, v] of entries) (this as A)[k] = v as A;
+} */
