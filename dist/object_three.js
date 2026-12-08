@@ -1,11 +1,24 @@
 export class O3 {
     #reserved;
+    /** constructor(entries?: I<readonly [Z, X]>) {
+     this.#reserved = new Set(Reflect.ownKeys(this));
+     if (!entries) return;
+     for (const [k, v] of entries) (this as A)[k] = v as A;
+ } */
     constructor(entries) {
         this.#reserved = new Set(Reflect.ownKeys(this));
         if (!entries)
             return;
-        for (const [k, v] of entries)
-            this[k] = v;
+        if (Symbol.iterator in Object(entries)) {
+            for (const [k, v] of entries) {
+                this[k] = v;
+            }
+        }
+        else {
+            for (const k of Reflect.ownKeys(entries)) {
+                this[k] = entries[k];
+            }
+        }
     }
     get(key) {
         return this[key];
