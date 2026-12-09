@@ -1,5 +1,5 @@
-export declare class O3<Z = A, X = U> implements O3I<Z, X> {
-    constructor(entries?: I<readonly [Z, X]> | object);
+export declare class O3<Z extends S, X = U> {
+    constructor(entries?: Record<Z, X> | I<readonly [Z, X]>);
     get(key: Z): any;
     set(key: Z, value: X): void;
     delete(key: Z): boolean;

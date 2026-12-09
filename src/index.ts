@@ -1275,7 +1275,7 @@ declare global {
 				source: O2<K, T> | Readonly<Record<K, T>>
 			): O2<K, T>;
 		}
-		interface O3<Z = A, X = U> extends Iterable<[Z, X]> {
+	    interface O3<Z extends string, X = U>  {
 			readonly size: number;
 			get(key: Z): X | undefined;
 			set(key: Z, value: X): void;
@@ -1290,7 +1290,7 @@ declare global {
 				thisArg?: unknown,
 			): void;
 		}
-		interface O3I<Z = A, X = U> extends O3<Z, X> {}
+		interface O3I<Z extends string, X = U> extends O3<Z, X> {}
 		interface O2I<K extends PropertyKey = S, T = A> extends O2<K, T> {}
 		// #endregion 
 		//                                                                                             [PROMISE]
