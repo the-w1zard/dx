@@ -1017,6 +1017,7 @@ declare global {
         from<K extends PropertyKey, T>(source: O2<K, T> | Readonly<Record<K, T>>): O2<K, T>;
     }
     interface O3<Z = A, X = U> extends Iterable<[Z, X]> {
+        readonly size: number;
         get(key: Z): X | undefined;
         set(key: Z, value: X): void;
         delete(key: Z): boolean;

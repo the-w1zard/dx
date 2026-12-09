@@ -25,10 +25,8 @@ export class O3 {
     has(key) {
         return Object.hasOwn(this, key);
     }
-    clear() {
-        for (const key of Reflect.ownKeys(this))
-            delete this[key];
-    }
+    clear() { for (const key of Reflect.ownKeys(this))
+        delete this[key]; }
     *keys() {
         yield* Reflect.ownKeys(this);
     }
@@ -43,6 +41,9 @@ export class O3 {
     forEach(callback, thisArg) {
         for (const key of Reflect.ownKeys(this))
             callback.call(thisArg, this[key], key, this);
+    }
+    get size() {
+        return Reflect.ownKeys(this).length;
     }
     [Symbol.iterator]() { return this.entries(); }
 }

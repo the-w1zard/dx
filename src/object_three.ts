@@ -16,9 +16,7 @@ export class O3<Z = A, X = U> implements O3I<Z, X> {
     has(key: Z) { 
         return Object.hasOwn(this, key as PropertyKey); 
     }
-    clear() {
-        for (const key of Reflect.ownKeys(this)) delete (this as A)[key];
-    }
+    clear() { for (const key of Reflect.ownKeys(this)) delete (this as A)[key]; }
     *keys(): IterableIterator<Z> { 
         yield* Reflect.ownKeys(this) as Z[];  
     }
@@ -30,6 +28,9 @@ export class O3<Z = A, X = U> implements O3I<Z, X> {
     }
     forEach( callback: (value: X, key: Z, map: this) => void, thisArg?: unknown,  ) {
         for (const key of Reflect.ownKeys(this))  callback.call(thisArg, (this as A)[key] as X, key as Z, this);
+    }
+    get size(): number {
+        return Reflect.ownKeys(this).length;
     }
     [Symbol.iterator]() { return this.entries(); }
 }

@@ -9,6 +9,7 @@ export declare class O3<Z = A, X = U> implements O3I<Z, X> {
     values(): IterableIterator<X>;
     entries(): IterableIterator<[Z, X]>;
     forEach(callback: (value: X, key: Z, map: this) => void, thisArg?: unknown): void;
+    get size(): number;
     [Symbol.iterator](): IterableIterator<[Z, X]>;
 }
 /** constructor(entries?: I<readonly [Z, X]>) {
