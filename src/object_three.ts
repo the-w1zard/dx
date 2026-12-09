@@ -1,9 +1,12 @@
 export class O3<Z = A, X = U> implements O3I<Z, X> {
-    constructor(entries?: I<readonly [Z, X]> | Record<PropertyKey, X>) {
+    constructor(entries?: I<readonly [Z, X]> | object) {
         if (!entries) return;
-        if (Symbol.iterator in Object(entries)) { for (const [k, v] of entries as I<readonly [Z, X]>) {  (this as A)[k] = v as A; } } 
-        else { for (const k of Reflect.ownKeys(entries)) { (this as A)[k] = (entries as A)[k]}}
-    }
+        if (Symbol.iterator in Object(entries)) {
+          for (const [k, v] of entries as I<readonly [Z, X]>) (this as any)[k] = v;
+        } else {
+          for (const k of Reflect.ownKeys(entries)) (this as any)[k] = (entries as any)[k];
+        }
+      }
     get(key: Z) { 
         return (this as A)[key]; 
     }

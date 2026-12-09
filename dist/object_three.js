@@ -3,14 +3,12 @@ export class O3 {
         if (!entries)
             return;
         if (Symbol.iterator in Object(entries)) {
-            for (const [k, v] of entries) {
+            for (const [k, v] of entries)
                 this[k] = v;
-            }
         }
         else {
-            for (const k of Reflect.ownKeys(entries)) {
+            for (const k of Reflect.ownKeys(entries))
                 this[k] = entries[k];
-            }
         }
     }
     get(key) {
