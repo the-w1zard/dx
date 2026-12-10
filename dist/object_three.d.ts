@@ -1,4 +1,4 @@
-export declare class O3<Z extends S, X = U> {
+export declare class O3<Z extends string | number | symbol = string, X = A> {
     constructor(entries?: Record<Z, X> | I<readonly [Z, X]>);
     get(key: Z): any;
     set(key: Z, value: X): void;

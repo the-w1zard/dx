@@ -325,7 +325,7 @@
         "@rspack/dev-server": "^2.2.3",
         "@the-w1zard/alias_types": "^1.0.25",
         "@tsconfig/node-lts": "^24.0.1",
-        "@types/node": "^24.19.4",
+        "@types/node": "^24.19.5",
         "jsrepo": "^3.8.5",
         "typescript": "^6.0.3"
     },
