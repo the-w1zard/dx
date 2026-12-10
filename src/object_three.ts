@@ -1,5 +1,5 @@
-export class O3<Z extends string | number | symbol = string, X = A> {
-    constructor(entries?: Record<Z, X> | I<readonly [Z, X]>) {
+export class O3<Z, X = A> {
+    constructor(entries?: A) {
         if (!entries) return;
         if (Symbol.iterator in Object(entries)) { for (const [k, v] of entries as I<readonly [Z, X]>) {  (this as A)[k] = v as A; } } 
         else { for (const k of Reflect.ownKeys(entries)) { (this as A)[k] = (entries as A)[k]}}

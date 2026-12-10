@@ -1,5 +1,5 @@
-export declare class O3<Z extends string | number | symbol = string, X = A> {
-    constructor(entries?: Record<Z, X> | I<readonly [Z, X]>);
+export declare class O3<Z, X = A> {
+    constructor(entries?: A);
     get(key: Z): any;
     set(key: Z, value: X): void;
     delete(key: Z): boolean;
