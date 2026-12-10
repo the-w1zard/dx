@@ -18,6 +18,24 @@ export class O3<Z extends S, X = U> {
 }
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /** constructor(entries?: I<readonly [Z, X]>) {
  this.#reserved = new Set(Reflect.ownKeys(this));
  if (!entries) return;
