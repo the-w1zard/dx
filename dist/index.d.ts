@@ -12,6 +12,7 @@ import { I2I } from './iterator';
 import { N2I } from './number';
 import { O2 as O2I } from './object';
 import { O3 as O3I } from './object_three';
+import { O4 as O4I } from './object_four';
 import { P2I } from './promise';
 import { escapeRegex, REC2, RECC2 } from './reg_ex';
 import { SET2I } from './set';
@@ -83,6 +84,7 @@ declare global {
     var A2: typeof A2I;
     var O2: typeof O2I;
     var O3: typeof O3I;
+    var O4: typeof O4I;
     var WM2: typeof WM2I;
     var WS2: typeof WS2I;
     var P2: typeof P2I;
@@ -1028,9 +1030,23 @@ declare global {
         entries(): IterableIterator<[Z, X]>;
         forEach(callback: (value: X, key: Z, map: this) => void, thisArg?: unknown): void;
     }
+    interface O4<Z extends string, X = U> {
+        readonly size?: number;
+        get(key: Z): X | undefined;
+        set(key: Z, value: X): void;
+        delete(key: Z): boolean;
+        has(key: Z): boolean;
+        clear(): void;
+        forEach(callback: (value: X, key: Z, map: this) => void, thisArg?: unknown): void;
+        keys(): IterableIterator<Z>;
+        values(): IterableIterator<X>;
+        entries(): IterableIterator<[Z, X]>;
+    }
     interface O3I<Z extends string, X = U> extends O3<Z, X> {
     }
     interface O2I<K extends PropertyKey = S, T = A> extends O2<K, T> {
+    }
+    interface O4I<K extends string = S, T = A> extends O4<K, T> {
     }
     type P2Status = "pending" | "fulfilled" | "rejected";
     interface P2<T = A> extends Promise<T> {

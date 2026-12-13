@@ -3267,7 +3267,125 @@ unsub();
 > ```
 
 
+<details style="font-size: 14.5px;"><summary><strong><span style="font-size: 16px; font-family: monospace"><span style="font-size: 16px ;"> [ROUND 2... START! - O4] 🧙  </span> </strong></summary>
 
+> [!NOTE]
+>
+> By no means am I TRYING TO ENCOURAGE you, in using the tools that were entirely created by the war crimes that I have commited on typescript and the class instance. 
+>
+> BUT HEY... I'm using them... in production as well, haha. At the same time, I will not tell you NOT to use them.
+>
+> The performance gains alone... are just TOO GREAT, for me to tell anyone... 'hey ya, dont use this...' 
+>
+> Not to mention, the increased ergos... actualy. I am more shocked about that part than anyone else. 
+>
+> So... what could this asshole POSSIBLY do more to this thing? Personally, I thought this was at the end of its journey in terms of, getting anymore improvements... I was... so fucking wrong. 
+>
+> Even 5 minutes ago, just added something new... I have no idea if it will, I really reallly...realllllly hope it does though. 
+>
+> Let's buckle in, and... commit some more war crimes together, because why not? It is going to be fun because we are going to piss of quite a few devs that have their panties in a bunch, who already just have them wound up tooooo tightly.
+>
+> ```tsx 
+> export class O4<Z = any, X = A> {
+>     constructor(entries?: Z) {
+>         (this as A)['get'] = (key: Z) => { return (this as A)[key]; }
+>         (this as A)['set'] = (key: Z, value: X) => {(this as A)[key] = value; }
+>         (this as A)['delete'] = (key: Z) => {return delete (this as A)[key];}
+>         (this as A)['has'] = (key: Z) => { 
+>            // const v = (this as A)['get'](key)
+>             return (this as A)[key] !== undefined
+>             //return Object.hasOwn(this, key as PropertyKey);
+>          }
+>         (this as A)['clear'] = () => { for (const key of Reflect.ownKeys(this)) delete (this as A)[key]; }
+>         (this as A)['forEach'] = (callback: (value: X, key: Z, map: this) => V, thisArg?: U, ) => { for (const key of Reflect.ownKeys(this))  callback.call(thisArg, (this as A)[key] as X, key as Z, this); }
+>         (this as A)['size'] = (): N => { return Reflect.ownKeys(this).length; }
+>         (this as A)['[Symbol.iterator]'] = () => { return this.entries() }
+> 
+>         if (!entries) return;
+>         if (Symbol.iterator in O(entries)) { for (const [k, v] of entries as I<readonly [Z, X]>) {  (this as A)[k] = v as A; } } 
+>         else { for (const k of Reflect.ownKeys(entries)) { (this as A)[k] = (entries as A)[k]}}
+>     }
+>     *keys(): IterableIterator<Z> { yield* Reflect.ownKeys(this) as Z[]; }
+>     *values(): IterableIterator<X> {for (const key of Reflect.ownKeys(this)) yield (this as A)[key] as X; }
+>     *entries(): IterableIterator<[Z, X]> { for (const key of Reflect.ownKeys(this)) yield [key as Z, (this as A)[key] as X]; }
+> }
+> ```
+> By the way... typescript, literally thinks that this thing is basically the spawn of the devil. The second I do anything, it just FREAKS THE FUCK OUT. 
+>
+> Typescript, hates every single line of code in thsi thing. So if you do want to take the devils spawn out of the box and play with it... I just hope your good at typescript. If you aren't, that's fine you still have the original to come back to when ts cross checks you, landing you on your back and unable to get it past the compiler.
+>
+> THAT, I will 100% endorse at the very least. Copy it, paste it into a project somewhere and just review it... move things around, why is it that typescript wants to run over it with a backhoe the second it comes into play? How does it... MAGICALLY OUT PERFORM EVERYTHING... The performance is fucking weird... Truly.
+>
+> 100's of benches so far, almost... it is creeping up to the 1000 mark quickly. While the peaks and the overall OPS... MIND BLOWING. That was, honestly, to be expected. When you run 1000's of benches, or 10,000s of benches, you start to get a real, truly really deep feel and understanding of what is going to happen, or at least what should happen. 
+>
+> Personally, I saw the anomoly instantly. It was the second bench, because the first bench theres too many variables at play there to see this type of weird behaviour. But ALL, and I mean ALL of the benches averages... started to close in on the runs peaks. Across the board. Every single test.
+>
+> It is such a drastic change, from not using the above technique to using it that... When benching my signals solution vs preact and alien, there was one test, where alien was leading in the peaks row by 35%. One row down, we have that tests average operations per second across the entire test. Arguably a much more stronger metric than just straight up a single highest peak recorded. But my solution because alien and preact on that row by 75%. And while, this did not show up across every single test, it did however show up in more than one.
+>
+> After noticing this, none of the research I have done since has been able to explain why this happens. Because typically, this just does not happen with benching. My only guess, from having done so many of them. I think it is a side effect from having removing JUST THAT MANY LAYERS OF ABSTRACTION where it finally allows the engine to not only breath more during the bench, but also allows it to inline it in a much more uniform way.
+>
+> Because I have seen, not to this degree mind you, but I have seen a similar trend from building just SO many disruptors. As my code got... 'cleaner' if you will, or a better way to explain it would be, as the code got closer to the metal the averages tightened up with the peaks due to the decrease in overall crap the compiler has to churn through in order to run your code. 
+>
+> A lot of ts and js devs are horrible in terms of writing dirty fucking code. Writing horriblly ineffecient code, line after line, and continue to do so because... asthetically, from a code perspective, it looks more... technically advanced than it should. With javascript known as the 'slow' kid, it has allowed devs to simply become sloppy with how they write code. As the runtime perfectly hides their shit code within the shit performance. 
+>
+> BUT JAVASCRIPT AINT THAT FUCKING SLOW... For example, O3... was able to hit 25 bops on certain workloads... 25 MOTHER FUCKING BOPS... meanwhile...
+>
+> > React: 42 ops      👀
+>
+> Riddle me that. I would loose sleep. Hitting 25 bops, ON THE OLD VERSION, tells me there is even more to gain out of this.
+>
+> > Mr. Wizard... but we NEED more ergos!!!
+>
+> ... Alright... hold my beer...
+>
+> ```tsx
+> interface o4this<T = A>  {
+>     entries?: T | ((self: this) => T)
+> }
+> export class O4<Z = any, X = A> {
+>     constructor(entries?: o4this<O4<Z, X>>) {
+>         (this as A)['get'] = (key: Z) => { return (this as A)[key]; }
+>         (this as A)['set'] = (key: Z, value: X) => {(this as A)[key] = value; }
+>         (this as A)['delete'] = (key: Z) => {return delete (this as A)[key];}
+>         (this as A)['has'] = (key: Z) => {  return (this as A)[key] !== undefined }
+>         (this as A)['clear'] = () => { for (const key of Reflect.ownKeys(this)) delete (this as A)[key]; }
+>         (this as A)['forEach'] = (callback: (value: X, key: Z, map: this) => V, thisArg?: U, ) => { for (const key of Reflect.ownKeys(this))  callback.call(thisArg, (this as A)[key] as X, key as Z, this); }
+>         (this as A)['size'] = (): N => { return Reflect.ownKeys(this).length; }
+>         (this as A)['[Symbol.iterator]'] = () => { return this.entries() }
+> 
+>         if (!entries) return;
+>         if (Symbol.iterator in O(entries)) { for (const [k, v] of entries as I<readonly [Z, X]>) {  (this as A)[k] = v as A; } } 
+>         else { for (const k of Reflect.ownKeys(entries)) { (this as A)[k] = (entries as A)[k]}}
+>     }
+>     *keys(): IterableIterator<Z> { yield* Reflect.ownKeys(this) as Z[]; }
+>     *values(): IterableIterator<X> {for (const key of Reflect.ownKeys(this)) yield (this as A)[key] as X; }
+>     *entries(): IterableIterator<[Z, X]> { for (const key of Reflect.ownKeys(this)) yield [key as Z, (this as A)[key] as X]; }
+> }
+> ```
+> 
+> Don't ask me if this works. As I have less of a clue than you do right now. What does this, MAYBE, net us in terms of us handling the new spawn of the devil?
+>
+> ```tsx 
+> const v = new O4({
+>     somevalue: 1232,
+> });
+> 
+> const v2 = new O4((self) => ({
+>     somevalue: 1232,
+>     someothervalue: self.get('somevalue'),
+> }));
+> ```
+>
+> That usage IS WRONG btw, I wanted quickly to throw up some usage that will no longer work so I can point to something while going over it.
+>
+> Basically, almost getting this, WITHIN the obj itself instead of on the class. Again I have no idea if this even works, its not like I have some... magically readme docs from the year 6459, as much as it may come across like that with all the craziness happening within the platform itself.
+>
+> How is this wrong, in terms of useage though? First off... O3.get()... no longer exists. The new get is not being stored in the same location anymore.
+
+
+
+
+</details>
 
 
 </details>
